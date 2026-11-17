@@ -44,6 +44,7 @@ from metodos.falsa_posicion import falsa_posicion
 from metodos.newton_raphson import newton_raphson
 from metodos.secante import secante
 from metodos.intervalos import buscar_intervalos
+from metodos.guia_valores import previa_funcion, validar_valores
 from metodos.determinante import determinante, recomendar_metodo
 from metodos.escenas import (
     escena_determinante,
@@ -746,6 +747,50 @@ def _resolver_intervalos(datos):
     }
 
 
+def _resolver_previa_funcion(datos):
+    """Paso 1 de los métodos de raíces: gráfica de f(x) antes de calcular y
+    valores sugeridos (la web solo los dibuja y los copia a los campos)."""
+
+    r = previa_funcion(datos.get("funcion", ""), datos.get("tipo", ""))
+    f = formatear_real
+
+    def num(x):
+        return format(x, ".10g")
+
+    sugerencias = []
+    for s in r["sugerencias"]:
+        item = {"origen": s["origen"]}
+        for clave in ("a", "b", "x0", "x1", "raiz"):
+            if clave in s:
+                item[clave] = num(s[clave])
+        for clave in ("fa", "fb"):
+            if clave in s:
+                item[clave] = f(s[clave])
+        sugerencias.append(item)
+
+    return {
+        "grafica": r["grafica"], "sugerencias": sugerencias,
+        "derivada": r["derivada"],
+        "raices_exactas": [num(x) for x in r["raices_exactas"]],
+        "descartados": [{"a": f(d["a"]), "b": f(d["b"]), "motivo": d["motivo"]}
+                        for d in r["descartados"]],
+        "agotado": r["agotado"],
+    }
+
+
+def _resolver_validar_valores(datos):
+    """Explica en palabras si los valores elegidos sirven para el método."""
+
+    r = validar_valores(
+        datos.get("funcion", ""), datos.get("tipo", ""),
+        datos.get("a"), datos.get("b"), datos.get("x0"), datos.get("x1"),
+        datos.get("derivada", ""),
+    )
+    r["valores"] = {k: formatear_real(v) if v is not None else None
+                    for k, v in r["valores"].items()}
+    return r
+
+
 def _resolver_grafica(datos):
     """Curva de f(x) para la ventana que la web está mostrando (zoom/arrastre)."""
 
@@ -772,6 +817,8 @@ RUTAS = {
     "/api/secante": _resolver_secante,
     "/api/grafica": _resolver_grafica,
     "/api/intervalos": _resolver_intervalos,
+    "/api/previa-funcion": _resolver_previa_funcion,
+    "/api/validar-valores": _resolver_validar_valores,
 }
 
 # Cálculo crudo de cada módulo (el mismo que usan las rutas de arriba);
@@ -844,6 +891,8 @@ DESTINO = {
     "/api/secante": "metodos.secante.secante",
     "/api/grafica": "metodos.grafica.curva_ventana",
     "/api/intervalos": "metodos.intervalos.buscar_intervalos",
+    "/api/previa-funcion": "metodos.guia_valores.previa_funcion",
+    "/api/validar-valores": "metodos.guia_valores.validar_valores",
     RUTA_EXPORTAR: "features.exportar.exportar",
 }
 
@@ -977,6 +1026,15 @@ def _descripcion_peticion(ruta, datos, resultado):
                 f"{len(resultado.get('intervalos', []))} intervalo(s) · "
                 f"{len(resultado.get('descartados', []))} descartado(s) · "
                 f"{len(resultado.get('raices_exactas', []))} raíz(ces) exacta(s)")
+
+    if ruta == "/api/previa-funcion":
+        return (DESTINO[ruta], f"{datos.get('tipo')} · f(x)={datos.get('funcion')}",
+                f"{len(resultado.get('sugerencias', []))} sugerencia(s)")
+
+    if ruta == "/api/validar-valores":
+        niveles = [m["nivel"] for m in resultado.get("mensajes", [])]
+        return (DESTINO[ruta], f"{datos.get('tipo')} · f(x)={datos.get('funcion')}",
+                ", ".join(niveles) or "sin mensajes")
 
     if ruta == "/api/grafica":
         return (DESTINO[ruta],

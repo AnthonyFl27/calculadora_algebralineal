@@ -286,6 +286,16 @@
   }
 
   .nav-btn { display: flex; align-items: center; gap: 10px; }
+  .sidebar-grupo {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-sb-suave);
+    padding: 4px 12px 2px;
+  }
+  .sidebar.colapsado .sidebar-grupo { display: none; }
+
   .sidebar-separador {
     height: 1px;
     background: var(--sidebar-separador);
@@ -367,6 +377,7 @@
     margin: 30px 0 20px;
   }
 
+  .inicio-cuadricula + .inicio-seccion { margin-top: 28px; }
   .inicio-seccion {
     font-size: 13px;
     font-weight: bold;
@@ -990,6 +1001,20 @@
   .biseccion-formulario input { width: 100%; box-sizing: border-box; }
   .biseccion-formulario .btn { grid-column: 1 / -1; justify-self: center; }
   .campo-ayuda { font-size: 12px; color: var(--texto-suave-1); }
+  .previa-zona[hidden], .aviso-valores[hidden], .biseccion-formulario[hidden] { display: none; }
+  .guia-eleccion b { color: var(--texto-titulo); }
+  .paso-titulo { font-weight: 700; color: var(--texto-titulo); margin-top: 4px; }
+  .previa-zona { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .previa-sugerencias { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .previa-sugerencias .campo-ayuda { flex-basis: 100%; }
+  .aviso-valores { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .aviso-valores div { border-radius: 6px; padding: 8px 10px; line-height: 1.4; }
+  .aviso-valores .av-bien { background: var(--exito-fondo); color: var(--exito-texto); }
+  .aviso-valores .av-aviso { background: var(--alerta-fondo); color: var(--alerta-texto); }
+  .aviso-valores .av-error { background: var(--error-fondo); color: var(--error-texto); }
+  .aviso-valores .av-valores { background: var(--chip-fondo); color: var(--texto); font-variant-numeric: tabular-nums; }
+  .grafica-lienzo.eligiendo { cursor: crosshair; }
+  .g-marca-etiqueta { fill: var(--acento-texto); font-size: 12px; font-weight: 700; }
 
   /* Campo de la función: grande, monoespaciado y con "f(x) =" integrado. */
   .bloque-funcion { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -2189,46 +2214,48 @@
 
   const METODOS = [
     {
-      exportar: true, clave: "gauss-jordan", nombre: "Gauss-Jordan", icono: "sistema",
+      exportar: true, grupo: "Sistemas de ecuaciones", clave: "gauss-jordan", nombre: "Gauss-Jordan", icono: "sistema",
       descripcion: "Resuelve sistemas de ecuaciones lineales reduciendo la matriz aumentada, paso a paso.",
       vista: (ejercicio) => vistaSistemaLineal("gauss-jordan", "Gauss-Jordan", ejercicio),
     },
     {
-      exportar: true, clave: "pivoteo", nombre: "Pivoteo", icono: "pivoteo",
+      exportar: true, grupo: "Sistemas de ecuaciones", clave: "pivoteo", nombre: "Pivoteo", icono: "pivoteo",
       descripcion: "Gauss-Jordan con pivoteo parcial: elige el mejor pivote de cada columna.",
       vista: (ejercicio) => vistaSistemaLineal("pivoteo", "Pivoteo", ejercicio),
     },
     {
-      exportar: true, clave: "conversion", nombre: "Conversión de bases", icono: "conversion",
-      descripcion: "Convierte números entre decimal, binario, octal y hexadecimal con su procedimiento.",
-      vista: vistaConversion,
-    },
-    {
-      exportar: true, clave: "vectores-matrices", nombre: "Vectores y matrices", icono: "vectores",
+      exportar: true, grupo: "Matrices", clave: "vectores-matrices", nombre: "Vectores y matrices", icono: "vectores",
       descripcion: "Suma, resta, escalares, combinación lineal, multiplicación, ecuación matricial e inversa.",
       vista: vistaVectoresMatrices,
     },
     {
-      exportar: true, clave: "determinante", nombre: "Determinante", icono: "determinante",
+      exportar: true, grupo: "Matrices", clave: "determinante", nombre: "Determinante", icono: "determinante",
       descripcion: "Calcula el determinante por cofactores o LU, indicando cuál es más eficiente.",
       vista: vistaDeterminante,
     },
     {
-      exportar: true, clave: "biseccion", nombre: "Bisección", icono: "biseccion",
+      exportar: true, grupo: "Métodos numéricos", clave: "conversion", nombre: "Conversión de bases", icono: "conversion",
+      descripcion: "Convierte números entre decimal, binario, octal y hexadecimal con su procedimiento.",
+      vista: vistaConversion,
+    },
+    {
+      exportar: true, grupo: "Métodos numéricos", clave: "biseccion", nombre: "Bisección", icono: "biseccion",
       descripcion: "Encuentra una raíz de f(x) = 0 partiendo el intervalo a la mitad, con tabla de iteraciones y error.",
       vista: vistaBiseccion,
     },
     {
-      exportar: true, clave: "falsa-posicion", nombre: "Regula Falsi", icono: "falsaposicion",
+      exportar: true, grupo: "Métodos numéricos", clave: "falsa-posicion", nombre: "Regula Falsi", icono: "falsaposicion",
       descripcion: "Encuentra una raíz de f(x) = 0 con la recta secante entre los extremos, con tabla de iteraciones y error.",
       vista: vistaFalsaPosicion,
     },
     {
-      exportar: true, clave: "newton-raphson", nombre: "Newton-Raphson", icono: "newton",
+      exportar: true, grupo: "Métodos numéricos", clave: "newton-raphson", nombre: "Newton-Raphson", icono: "newton",
       descripcion: "Encuentra una raíz de f(x) = 0 con la recta tangente (derivada calculada sola) o con la secante, sin derivada.",
       vista: vistaNewtonRaphson,
     },
   ];
+
+  const GRUPOS_METODOS = ["Sistemas de ecuaciones", "Matrices", "Métodos numéricos"];
 
   const panel = document.getElementById("panel");
   const sidebar = document.getElementById("sidebar");
@@ -2335,9 +2362,11 @@
     iniciarDrawer();
 
     for (const metodo of [INICIO, ...METODOS, EJERCICIOS]) {
-      if (metodo === METODOS[0] || metodo === EJERCICIOS) {
+      const primeroDelGrupo = metodo.grupo && METODOS.find((m) => m.grupo === metodo.grupo) === metodo;
+      if (primeroDelGrupo || metodo === EJERCICIOS) {
         sidebar.appendChild(el("div", { class: "sidebar-separador" }));
       }
+      if (primeroDelGrupo) sidebar.appendChild(el("div", { class: "sidebar-grupo", texto: metodo.grupo }));
       const boton = el("button", {
         class: "nav-btn",
         onclick: () => { mostrarVista(metodo); cerrarDrawer(true); },
@@ -4192,19 +4221,23 @@
      cada uno trae su título, ruta, cómo se calcula c y el texto del botón. */
   const METODOS_RAICES = {
     biseccion: {
-      titulo: "Método de bisección", ruta: "/api/biseccion", boton: "Calcular raíz",
+      clave: "biseccion", titulo: "Método de bisección", ruta: "/api/biseccion", boton: "Calcular raíz",
+      guia: [["Método cerrado. ", "Necesita un intervalo [a, b] donde la curva de f(x) cruce el eje x (f(a) y f(b) con signos opuestos). "], ["Cómo elegirlo: ", "escribe f(x), mira la gráfica, busca dónde la curva pasa de un lado del eje x al otro y haz clic a la izquierda de ese cruce (a) y a la derecha (b)."]],
       calculoC: (p) => `c = (a + b) / 2 = (${p.a} + ${p.b}) / 2 = ${p.c}`,
     },
     falsa_posicion: {
-      titulo: "Método de Regula Falsi", ruta: "/api/falsa-posicion", boton: "Calcular raíz",
+      clave: "falsa_posicion", titulo: "Método de Regula Falsi", ruta: "/api/falsa-posicion", boton: "Calcular raíz",
+      guia: [["Método cerrado. ", "Necesita un intervalo [a, b] donde la curva de f(x) cruce el eje x (f(a) y f(b) con signos opuestos). "], ["Cómo elegirlo: ", "escribe f(x), mira la gráfica, busca dónde la curva pasa de un lado del eje x al otro y haz clic a la izquierda de ese cruce (a) y a la derecha (b)."]],
       calculoC: (p) => `c = b − f(b)·(b − a) / (f(b) − f(a)) = ${p.b} − (${p.fb})·(${p.b} − ${p.a}) / (${p.fb} − (${p.fa})) = ${p.c}`,
       ayudaC: "c es donde la recta secante por (a, f(a)) y (b, f(b)) corta el eje x.",
     },
     newton_raphson: {
-      titulo: "Método de Newton-Raphson", ruta: "/api/newton-raphson", boton: "Calcular raíz", abierto: true,
+      clave: "newton_raphson", titulo: "Método de Newton-Raphson", ruta: "/api/newton-raphson", boton: "Calcular raíz", abierto: true,
+      guia: [["Método abierto. ", "Solo necesita un valor inicial x₀, no un intervalo ni cambio de signo. "], ["Cómo elegirlo: ", "mira la gráfica y haz clic cerca de donde la curva cruza el eje x. Evita los puntos donde la curva es plana (máximos y mínimos): ahí f′(x₀) = 0. La derivada f′(x) se calcula sola; déjala vacía salvo que quieras escribirla tú."]],
     },
     secante: {
-      titulo: "Método de la secante", ruta: "/api/secante", boton: "Calcular raíz", abierto: true, secante: true,
+      clave: "secante", titulo: "Método de la secante", ruta: "/api/secante", boton: "Calcular raíz", abierto: true, secante: true,
+      guia: [["Método abierto sin derivada. ", "Necesita dos valores iniciales distintos, x₀ y x₁, cerca de la raíz (no hace falta que cambie el signo). "], ["Cómo elegirlos: ", "mira la gráfica y haz dos clics cerca de donde la curva cruza el eje x: el primero es x₀ y el segundo x₁."]],
     },
   };
 
@@ -4264,7 +4297,9 @@
      ventana a POST /api/grafica (metodos/grafica.curva_ventana). */
   let contadorGraficas = 0;
 
-  function crearGraficaBiseccion(bloque) {
+  /* `opciones` (solo la gráfica previa, donde se eligen los valores): { marcas() → [{x, etiqueta}],
+     banda() → [a, b] | null, alClic(x, anchoVista), estado() → texto }. */
+  function crearGraficaBiseccion(bloque, opciones) {
     const g = bloque.grafica, e = bloque.entradas, r = bloque.resultado;
     const total = g.iteraciones.length;
     const idRecorte = "g-recorte-" + (++contadorGraficas);
@@ -4277,7 +4312,7 @@
     let geo = { izq: 50, arr: 10, anchoUtil: 1, altoUtil: 1 };
 
     const lienzo = el("div", {
-      class: "grafica-lienzo", tabindex: "0", role: "group",
+      class: "grafica-lienzo" + (opciones && opciones.alClic ? " eligiendo" : ""), tabindex: "0", role: "group",
       title: "Arrastra para mover · rueda o pellizco para zoom · Shift/Alt + rueda: solo x / solo y",
       "aria-label": "Gráfica interactiva. Flechas para mover, más y menos para el zoom, cero para restablecer.",
     });
@@ -4385,6 +4420,20 @@
         area.appendChild(svgEl("path", { class: "g-curva", d: tramo.map((p, k) => `${k ? "L" : "M"}${xl(p[0]).toFixed(1)} ${yl(p[1]).toFixed(1)}`).join("") }));
       }
 
+      // Gráfica previa: valores que el usuario eligió (banda [a, b] y rayas con su etiqueta).
+      if (opciones) {
+        const banda = opciones.banda && opciones.banda();
+        if (banda) {
+          const xa = xl(banda[0]), xb = xl(banda[1]);
+          area.appendChild(svgEl("rect", { class: "g-intervalo", x: Math.min(xa, xb), y: arr, width: Math.max(Math.abs(xb - xa), 1.5), height: altoUtil }));
+        }
+        for (const m of (opciones.marcas ? opciones.marcas() : [])) {
+          const x = xl(m.x);
+          area.appendChild(svgEl("line", { class: "g-intervalo-borde", x1: x, x2: x, y1: arr, y2: arr + altoUtil }));
+          area.appendChild(svgEl("text", { class: "g-marca-etiqueta g-etiqueta", x: x + 5, y: arr + 14, "text-anchor": "start" }, m.etiqueta));
+        }
+      }
+
       // Regula Falsi: la recta secante de la iteración mostrada (de (a, f(a)) a (b, f(b))).
       // Newton-Raphson: la recta tangente (de (xₙ, f(xₙ)) al corte con el eje x).
       const recta = actual > 0 ? (g.iteraciones[actual - 1].secante || g.iteraciones[actual - 1].tangente) : null;
@@ -4428,7 +4477,7 @@
 
       lienzo.replaceChildren(svg);
       if (total === 0) {
-        estado.textContent = `f(x) = ${e.funcion}` + (e.a !== undefined ? ` en [${e.a}, ${e.b}]` : "");
+        estado.textContent = opciones && opciones.estado ? opciones.estado() : `f(x) = ${e.funcion}` + (e.a !== undefined ? ` en [${e.a}, ${e.b}]` : "");
         return;
       }
       etiquetaIter.textContent = `Iteración: ${actual} de ${total}`;
@@ -4514,14 +4563,18 @@
     const dentroDelArea = (p) => p.x >= geo.izq && p.x <= geo.izq + geo.anchoUtil &&
       p.y >= geo.arr && p.y <= geo.arr + geo.altoUtil;
 
+    // Un toque o clic sin arrastrar elige un valor (solo en la gráfica previa).
+    let toque = null;
     lienzo.addEventListener("pointerdown", (ev) => {
       if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      toque = punteros.size === 0 ? { ...posicion(ev), id: ev.pointerId } : null;
       punteros.set(ev.pointerId, posicion(ev));
       try { lienzo.setPointerCapture(ev.pointerId); } catch (error) { /* sin captura */ }
       lienzo.classList.add("arrastrando");
     });
     lienzo.addEventListener("pointermove", (ev) => {
       const p = posicion(ev);
+      if (toque && Math.hypot(p.x - toque.x, p.y - toque.y) > 6) toque = null;
       if (!punteros.has(ev.pointerId)) {
         if (dentroDelArea(p)) {
           const { fx, fy } = fraccion(p);
@@ -4554,10 +4607,18 @@
       punteros.delete(ev.pointerId);
       if (punteros.size === 0) lienzo.classList.remove("arrastrando");
     };
-    lienzo.addEventListener("pointerup", soltar);
-    lienzo.addEventListener("pointercancel", soltar);
+    lienzo.addEventListener("pointerup", (ev) => {
+      const p = posicion(ev);
+      if (toque && toque.id === ev.pointerId && opciones && opciones.alClic && dentroDelArea(p)) {
+        const { fx } = fraccion(p);
+        opciones.alClic(vista.x0 + fx * (vista.x1 - vista.x0), vista.x1 - vista.x0);
+      }
+      toque = null;
+      soltar(ev);
+    });
+    lienzo.addEventListener("pointercancel", (ev) => { toque = null; soltar(ev); });
     lienzo.addEventListener("pointerleave", (ev) => { if (!punteros.has(ev.pointerId)) cursor.textContent = ""; });
-    lienzo.addEventListener("dblclick", restablecer);
+    if (!(opciones && opciones.alClic)) lienzo.addEventListener("dblclick", restablecer);
 
     lienzo.addEventListener("wheel", (ev) => {
       ev.preventDefault();
@@ -4583,7 +4644,10 @@
     botonReset.addEventListener("click", restablecer);
     deslizador.addEventListener("input", () => { actual = Number(deslizador.value); dibujar(); });
 
-    const leyenda = el("div", { class: "grafica-leyenda" }, [
+    const leyenda = opciones ? el("div", { class: "grafica-leyenda" }, [
+      el("span", {}, [el("i"), document.createTextNode("f(x)")]),
+      g.discontinuidades.length ? el("span", {}, [el("i", { class: "l-disc" }), document.createTextNode("posible discontinuidad")]) : null,
+    ]) : el("div", { class: "grafica-leyenda" }, [
       el("span", {}, [el("i"), document.createTextNode("f(x)")]),
       el("span", {}, [el("i", { class: "l-punto" }), document.createTextNode(
         bloque.tipo === "newton_raphson" ? "aproximación xₙ de cada iteración (corte de la tangente)"
@@ -4605,6 +4669,7 @@
       }).observe(lienzo);
     }
     requestAnimationFrame(dibujar);
+    marco.refrescar = redibujar;        // la vista previa lo usa al cambiar los valores elegidos
     return marco;
   }
 
@@ -5614,60 +5679,228 @@
   function vistaRaices(ejercicio, tipo) {
     let cfg = METODOS_RAICES[tipo];
     const permiteSecante = tipo === "newton_raphson";   // Newton-Raphson: se elige derivada o secante
-    const autoExtremos = !cfg.abierto;
     const panelResultado = el("div", { class: "resultado-panel" });
     const atributos = { type: "text", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false" };
     const entradaFuncion = el("input", { ...atributos, placeholder: "x^2 - 2", enterkeyhint: "go" });
-    const entradaA = el("input", { ...atributos, placeholder: autoExtremos ? null : "1", enterkeyhint: "next" });
-    const entradaB = el("input", { ...atributos, placeholder: autoExtremos ? null : "2", enterkeyhint: "next" });
-    const entradaDerivada = el("input", { ...atributos, placeholder: "3x^2 - 1", enterkeyhint: "next" });
+    const entradaA = el("input", { ...atributos, placeholder: "Elígelo en la gráfica", enterkeyhint: "next" });
+    const entradaB = el("input", { ...atributos, placeholder: "Elígelo en la gráfica", enterkeyhint: "next" });
+    const entradaDerivada = el("input", { ...atributos, placeholder: "Se calcula sola", enterkeyhint: "next" });
     const entradaE = el("input", { ...atributos, value: "0.0001", enterkeyhint: "next" });
     const entradaIter = el("input", { ...atributos, value: "50", enterkeyhint: "go" });
 
+    /* Flujo que pide el profesor: 1) graficar f(x), 2) elegir los valores mirando la gráfica.
+       La gráfica y los valores sugeridos los arma Python (POST /api/previa-funcion); lo que el
+       usuario elige se explica con POST /api/validar-valores. */
+    let clave = tipo;                       // método vigente (Newton-Raphson alterna con la secante)
     let extremosManuales = false;
-    let temporizadorBusqueda, busquedaAutomatica;
-    const avisoIntervalo = autoExtremos
-      ? el("div", { class: "campo-ancho campo-ayuda", role: "status", hidden: true })
-      : null;
+    let temporizadorBusqueda, temporizadorValidacion, busquedaAutomatica;
+    let ultimaValidacion = null, siguienteClic = 0, versionPrevia = 0;
+    const cerrado = () => !cfg.abierto;
+    const avisoIntervalo = el("div", { class: "campo-ancho campo-ayuda", role: "status", hidden: true });
+    const avisoValores = el("div", { class: "campo-ancho aviso-valores", role: "status", "aria-live": "polite", hidden: true });
+    const zonaGrafica = el("div", { class: "campo-ancho previa-zona", hidden: true });
+    const tituloPrevia = el("div", { class: "paso-titulo" });
+    const bloqueValores = el("div", { class: "campo-ancho biseccion-formulario valores-bloque", hidden: true });
+    const mostrarValores = (ver) => { bloqueValores.hidden = !ver; };
+    let graficaPrevia = null;
 
     function avisarIntervalo(texto) {
       avisoIntervalo.textContent = texto;
       avisoIntervalo.hidden = !texto;
     }
 
+    function actualizarGuia() {
+      tituloPrevia.textContent = cerrado()
+        ? "Haz clic en la gráfica a la izquierda y a la derecha de donde la curva cruza el eje x: serán a y b."
+        : cfg.secante ? "Haz clic en la gráfica, dos veces, cerca de donde la curva cruza el eje x: serán x₀ y x₁."
+          : "Haz clic en la gráfica cerca de donde la curva cruza el eje x: será x₀.";
+    }
+
+    const numeroDe = (entrada, nombre) => {
+      const n = Number(entrada.value.trim().replace(",", "."));
+      if (entrada.value.trim() && Number.isFinite(n)) return n;
+      return ultimaValidacion && ultimaValidacion.puntos ? ultimaValidacion.puntos[nombre] : undefined;
+    };
+
+    /* Qué se ve marcado sobre la gráfica según lo escrito en los campos. */
+    function marcasElegidas() {
+      const lista = [];
+      const poner = (entrada, nombre, etiqueta) => {
+        const x = numeroDe(entrada, nombre);
+        if (Number.isFinite(x) && entrada.value.trim()) lista.push({ x, etiqueta });
+      };
+      if (cerrado()) { poner(entradaA, "a", "a"); poner(entradaB, "b", "b"); }
+      else { poner(entradaA, "x0", "x₀"); if (cfg.secante) poner(entradaB, "x1", "x₁"); }
+      return lista;
+    }
+
+    function textoEstadoPrevia() {
+      const marcadas = marcasElegidas();
+      if (!marcadas.length) {
+        return cerrado() ? "Haz clic en la gráfica para marcar a y luego b."
+          : cfg.secante ? "Haz clic en la gráfica para marcar x₀ y luego x₁." : "Haz clic en la gráfica para marcar x₀.";
+      }
+      return "Marcado: " + marcadas.map((m) => `${m.etiqueta} = ${Number(m.x.toPrecision(6))}`).join(", ") + " · haz clic otra vez para cambiarlo.";
+    }
+
+    function refrescarGrafica() { if (graficaPrevia) graficaPrevia.refrescar(); }
+
+    /* Un clic en la gráfica rellena los campos (solo se redondea para que quede legible). */
+    function elegirEnGrafica(x, anchoVista) {
+      const decimales = Math.max(0, Math.min(10, 2 - Math.floor(Math.log10(anchoVista / 10))));
+      const valor = String(Number(x.toFixed(decimales)));
+      extremosManuales = true;
+      clearTimeout(temporizadorBusqueda);
+      const [primero, segundo] = [entradaA, entradaB];
+      if (cerrado() || cfg.secante) {
+        if (siguienteClic === 0) { primero.value = valor; segundo.value = ""; siguienteClic = 1; }
+        else {
+          segundo.value = valor; siguienteClic = 0;
+          if (Number(segundo.value) < Number(primero.value)) [primero.value, segundo.value] = [segundo.value, primero.value];
+        }
+      } else {
+        primero.value = valor;
+      }
+      avisarIntervalo("");
+      programarValidacion();
+      refrescarGrafica();
+    }
+
+    function usarSugerencia(s) {
+      extremosManuales = true;
+      siguienteClic = 0;
+      if (cerrado()) { entradaA.value = s.a; entradaB.value = s.b; }
+      else { entradaA.value = s.x0; if (cfg.secante) entradaB.value = s.x1; }
+      avisarIntervalo("");
+      programarValidacion(0);
+      refrescarGrafica();
+    }
+
+    function etiquetaSugerencia(s) {
+      if (cerrado()) return `[${s.a}, ${s.b}]`;
+      return cfg.secante ? `x₀ = ${s.x0}, x₁ = ${s.x1}` : `x₀ = ${s.x0}`;
+    }
+
+    function dibujarPrevia(respuesta) {
+      const sugerencias = respuesta.sugerencias;
+      const bloque = { tipo: "previa", grafica: { ...respuesta.grafica, iteraciones: [], raiz: null }, entradas: { funcion: entradaFuncion.value.trim() }, resultado: {}, pasos: [] };
+      graficaPrevia = crearGraficaBiseccion(bloque, {
+        marcas: marcasElegidas,
+        banda: () => {
+          if (!cerrado()) return null;
+          const a = numeroDe(entradaA, "a"), b = numeroDe(entradaB, "b");
+          return entradaA.value.trim() && entradaB.value.trim() && Number.isFinite(a) && Number.isFinite(b) ? [a, b] : null;
+        },
+        alClic: elegirEnGrafica,
+        estado: textoEstadoPrevia,
+      });
+      const partes = [
+        tituloPrevia,
+        graficaPrevia,
+      ];
+      const filaSugerencias = el("div", { class: "previa-sugerencias" });
+      if (sugerencias.length) {
+        filaSugerencias.appendChild(el("span", { class: "campo-ayuda", texto: cerrado()
+          ? "Intervalos donde f(x) cambia de signo (según la gráfica). Pulsa uno para usarlo:"
+          : "Valores iniciales cerca de una raíz (según la gráfica). Pulsa uno para usarlo:" }));
+        for (const s of sugerencias) {
+          filaSugerencias.appendChild(el("button", { type: "button", class: "chip", texto: etiquetaSugerencia(s), onclick: () => usarSugerencia(s) }));
+        }
+      } else {
+        filaSugerencias.appendChild(el("span", { class: "campo-ayuda", texto: respuesta.raices_exactas.length
+          ? `La gráfica toca el eje x en x = ${respuesta.raices_exactas[0]} sin cruzarlo, así que no hay cambio de signo. Marca el valor tú en la gráfica.`
+          : "No se ve ninguna raíz real en el rango revisado (±1000): la curva no cruza el eje x. Revisa la función o marca tú los valores." }));
+      }
+      partes.push(filaSugerencias);
+      if (respuesta.descartados.length) {
+        partes.push(el("div", { class: "campo-ayuda", texto: "Se descartó un posible cruce por discontinuidad (no es una raíz): " + respuesta.descartados[0].motivo }));
+      }
+      zonaGrafica.replaceChildren(...partes);
+      zonaGrafica.hidden = false;
+      mostrarValores(true);
+    }
+
+    function rellenarSugeridos(sugerencias) {
+      const s = sugerencias[0];
+      if (!s) { avisarIntervalo("No se encontró un intervalo o valor sugerido: elige los valores mirando la gráfica."); return; }
+      if (cerrado()) { entradaA.value = s.a; entradaB.value = s.b; }
+      else { entradaA.value = s.x0; if (cfg.secante) entradaB.value = s.x1; }
+    }
+
     async function sugerirExtremos() {
       const funcion = entradaFuncion.value.trim();
-      if (!funcion || extremosManuales) return;
+      if (!funcion) return;
       if (busquedaAutomatica) return busquedaAutomatica;
-
-      const vigente = () => busquedaAutomatica === consulta && !extremosManuales;
-      const consulta = llamarApi("/api/intervalos", { funcion }).then((respuesta) => {
+      const version = ++versionPrevia;
+      const vigente = () => busquedaAutomatica === consulta && version === versionPrevia && funcion === entradaFuncion.value.trim();
+      const consulta = llamarApi("/api/previa-funcion", { funcion, tipo: clave }).then((respuesta) => {
         if (!vigente()) return;
-        const [intervalo] = respuesta.intervalos;
-        if (intervalo) {
-          entradaA.value = intervalo.a;
-          entradaB.value = intervalo.b;
-          avisarIntervalo("Intervalo sugerido: f(a) y f(b) tienen signos opuestos. La revisión numérica no detectó discontinuidades.");
-        } else if (respuesta.raices_exactas.length) {
-          avisarIntervalo("Se encontró una raíz en x = " + respuesta.raices_exactas[0] + ". Puedes escribir los extremos si necesitas aplicar el método.");
-        } else {
-          avisarIntervalo("No se encontró un intervalo con cambio de signo. Puedes escribir los extremos.");
-        }
+        entradaDerivada.placeholder = respuesta.derivada;
+        dibujarPrevia(respuesta);
+        if (!extremosManuales) { rellenarSugeridos(respuesta.sugerencias); programarValidacion(0); }
+        else programarValidacion(0);
       }).catch((error) => {
         if (!vigente()) return;
         busquedaAutomatica = null;
+        zonaGrafica.hidden = true;
+        mostrarValores(false);
         avisarIntervalo(error.message);
       });
       busquedaAutomatica = consulta;
       return consulta;
     }
 
+    /* Explica con palabras si los valores elegidos sirven (cambio de signo, f′ ≈ 0, ...). */
+    function programarValidacion(espera = 350) {
+      clearTimeout(temporizadorValidacion);
+      temporizadorValidacion = setTimeout(validarValores, espera);
+    }
+
+    async function validarValores() {
+      const funcion = entradaFuncion.value.trim();
+      const cuerpo = { funcion, tipo: clave };
+      if (cerrado()) { cuerpo.a = entradaA.value.trim(); cuerpo.b = entradaB.value.trim(); }
+      else {
+        cuerpo.x0 = entradaA.value.trim();
+        if (cfg.secante) cuerpo.x1 = entradaB.value.trim(); else cuerpo.derivada = entradaDerivada.value.trim();
+      }
+      const completos = funcion && entradaA.value.trim() && (!(cerrado() || cfg.secante) || entradaB.value.trim());
+      if (!completos) { avisoValores.hidden = true; ultimaValidacion = null; refrescarGrafica(); return; }
+      try {
+        const r = await llamarApi("/api/validar-valores", cuerpo);
+        if (funcion !== entradaFuncion.value.trim() || r.tipo !== clave) return;
+        ultimaValidacion = r;
+        const f = r.valores;
+        const lineas = [];
+        const valores = cerrado() ? [["f(a)", f.fa], ["f(b)", f.fb]]
+          : cfg.secante ? [["f(x₀)", f.fx0], ["f(x₁)", f.fx1]] : [["f(x₀)", f.fx0], ["f′(x₀)", f.dfx0]];
+        const texto = valores.filter(([, v]) => v !== null && v !== undefined).map(([n, v]) => `${n} = ${v}`).join("   ");
+        if (texto) lineas.push(el("div", { class: "av-valores", texto }));
+        if (r.derivada && !cfg.secante && !cerrado()) {
+          lineas.push(el("div", { class: "av-valores", texto: `f′(x) = ${r.derivada}` + (r.derivada_origen === "automatica" ? "  (calculada sola)" : "  (escrita por ti)") }));
+        }
+        for (const m of r.mensajes) lineas.push(el("div", { class: "av-" + m.nivel, texto: m.texto }));
+        avisoValores.replaceChildren(...lineas);
+        avisoValores.hidden = false;
+      } catch (error) {
+        ultimaValidacion = null;
+        avisoValores.replaceChildren(el("div", { class: "av-error", texto: error.message }));
+        avisoValores.hidden = false;
+      }
+      refrescarGrafica();
+    }
+
     async function calcular() {
-      if (autoExtremos && !extremosManuales && !entradaA.value && !entradaB.value && entradaFuncion.value.trim()) {
+      if (!extremosManuales && !entradaA.value && !entradaB.value && entradaFuncion.value.trim()) {
         clearTimeout(temporizadorBusqueda);
         const funcionSolicitada = entradaFuncion.value.trim();
         await sugerirExtremos();
-        if (funcionSolicitada !== entradaFuncion.value.trim() || !entradaA.value || !entradaB.value) return;
+        if (funcionSolicitada !== entradaFuncion.value.trim()) return;
+      }
+      const faltaB = (cerrado() || cfg.secante) && !entradaB.value.trim();
+      if (!entradaA.value.trim() || faltaB) {
+        mostrarError("Primero mira la gráfica de f(x) y elige " + (cerrado() ? "los extremos a y b" : cfg.secante ? "los valores iniciales x₀ y x₁" : "el valor inicial x₀") + ".");
+        return;
       }
       const cuerpo = {
         funcion: entradaFuncion.value.trim(),
@@ -5788,29 +6021,32 @@
     ]);
     entradaFuncion.setAttribute("aria-label", "Función f(x)");
 
-    for (const entrada of [entradaA, entradaB]) entrada.addEventListener("input", () => {
-      extremosManuales = true;
-      if (autoExtremos) {
-        clearTimeout(temporizadorBusqueda);
-        avisarIntervalo("");
-      }
+    for (const entrada of [entradaA, entradaB, entradaDerivada]) entrada.addEventListener("input", () => {
+      if (entrada !== entradaDerivada) { extremosManuales = true; siguienteClic = 0; }
+      clearTimeout(temporizadorBusqueda);
+      avisarIntervalo("");
+      programarValidacion();
+      refrescarGrafica();
     });
 
-    if (autoExtremos) entradaFuncion.addEventListener("input", () => {
+    entradaFuncion.addEventListener("input", () => {
       clearTimeout(temporizadorBusqueda);
       busquedaAutomatica = null;
-      if (extremosManuales) return;
-      entradaA.value = "";
-      entradaB.value = "";
+      ++versionPrevia;
+      siguienteClic = 0;
+      ultimaValidacion = null;
+      avisoValores.hidden = true;
+      if (!extremosManuales) { entradaA.value = ""; entradaB.value = ""; }
       avisarIntervalo("");
       if (entradaFuncion.value.trim()) temporizadorBusqueda = setTimeout(sugerirExtremos, 800);
+      else { zonaGrafica.hidden = true; mostrarValores(false); graficaPrevia = null; }
     });
 
     /* Newton-Raphson: el usuario elige si resolver con la derivada o con la secante. */
     const tituloVista = el("div", { class: "titulo", texto: cfg.titulo });
-    const campoX0 = permiteSecante ? campo("Valor inicial x₀", entradaA, "Una sola aproximación de partida") : null;
-    const campoX1 = permiteSecante ? campo("Valor inicial x₁", entradaB, "Segunda aproximación (distinta de x₀). No hace falta derivada ni cambio de signo") : null;
-    const campoDerivada = permiteSecante ? campo("Derivada f′(x) (opcional)", entradaDerivada, "Vacío = se calcula sola") : null;
+    const campoX0 = permiteSecante ? campo("Valor inicial x₀", entradaA) : null;
+    const campoX1 = permiteSecante ? campo("Valor inicial x₁", entradaB) : null;
+    const campoDerivada = permiteSecante ? campo("Derivada f′(x) (opcional)", entradaDerivada) : null;
     const selectorVariante = permiteSecante ? crearSelectorVariante() : null;
     const botonCalcular = el("button", { class: "btn", texto: cfg.boton, onclick: calcular });
 
@@ -5821,25 +6057,29 @@
         radio.addEventListener("change", () => elegirVariante(clave === "secante"));
         return el("label", { class: `metodo-opcion${clave === "derivada" ? " elegido" : ""}`, "data-variante": clave }, [
           el("span", { class: "metodo-opcion-nombre" }, [radio, document.createTextNode(nombre)]),
-          el("span", { class: "metodo-opcion-costo", texto: detalle }),
         ]);
       };
       return el("div", { class: "campo-ancho", role: "radiogroup", "aria-label": "Cómo resolver" }, [
-        el("div", { class: "bloque-funcion-titulo", texto: "¿Cómo quieres resolverlo?" }),
         el("div", { class: "metodo-opciones" }, [
-          opcion("derivada", "Con la derivada (Newton-Raphson)", "Un valor inicial x₀ y la recta tangente; la derivada se calcula sola."),
-          opcion("secante", "Con la secante (sin derivada)", "Dos valores iniciales x₀ y x₁ y la recta secante por ambos puntos."),
+          opcion("derivada", "Con derivada (Newton-Raphson)"),
+          opcion("secante", "Con secante (sin derivada)"),
         ]),
       ]);
     }
 
     function elegirVariante(secante) {
-      cfg = METODOS_RAICES[secante ? "secante" : "newton_raphson"];
+      clave = secante ? "secante" : "newton_raphson";
+      cfg = METODOS_RAICES[clave];
+      actualizarGuia();
+      siguienteClic = 0;
+      busquedaAutomatica = null;
+      ultimaValidacion = null;
+      avisoValores.hidden = true;
+      if (entradaFuncion.value.trim()) sugerirExtremos();      // los valores sugeridos cambian con la variante
       tituloVista.textContent = cfg.titulo;
       botonCalcular.textContent = cfg.boton;
       campoX1.style.display = secante ? "" : "none";
       campoDerivada.style.display = secante ? "none" : "";
-      campoX0.querySelector(".campo-ayuda").textContent = secante ? "Primera aproximación de partida" : "Una sola aproximación de partida";
       for (const etiqueta of selectorVariante.querySelectorAll(".metodo-opcion")) {
         const activa = etiqueta.dataset.variante === (secante ? "secante" : "derivada");
         etiqueta.classList.toggle("elegido", activa);
@@ -5851,15 +6091,28 @@
     const camposIntervalo = permiteSecante ? [selectorVariante, campoX0, campoDerivada, campoX1] : [
       campo("Extremo a", entradaA),
       campo("Extremo b", entradaB),
-      avisoIntervalo,
     ];
+    actualizarGuia();
     const formulario = el("div", { class: "biseccion-formulario" }, [
       bloqueFuncion,
-      ...camposIntervalo,
+      ...(permiteSecante ? [selectorVariante] : []),
+      zonaGrafica,
+      bloqueValores,
+    ]);
+    const opcionesCalculo = el("div", { class: "biseccion-formulario opciones-calculo" }, [
       campo("Tolerancia E", entradaE, "Error relativo en fracción: 0.0001 = 0.01 %"),
       campo("Máx. iteraciones", entradaIter, "De 1 a 200"),
-      botonCalcular,
     ]);
+    opcionesCalculo.hidden = true;
+    const botonOpciones = crearSeccionDesplegable("Tolerancia e iteraciones", opcionesCalculo, true);
+    bloqueValores.append(
+      ...(permiteSecante ? [campoX0, campoX1, campoDerivada] : camposIntervalo),
+      avisoIntervalo,
+      avisoValores,
+      botonOpciones,
+      opcionesCalculo,
+      botonCalcular,
+    );
     if (permiteSecante) campoX1.style.display = "none";
 
     actualizarVistaPrevia();
@@ -5883,6 +6136,8 @@
       entradaE.value = d.tolerancia;
       entradaIter.value = d.max_iter;
       actualizarVistaPrevia();
+      sugerirExtremos();          // muestra la gráfica del ejercicio sin tocar los datos cargados
+      programarValidacion(0);
     }
 
     return el("div", {}, [
@@ -6036,7 +6291,10 @@
         class: "inicio-subtitulo",
         texto: "Elige un método u operación para empezar.",
       }),
-      el("div", { class: "inicio-cuadricula" }, METODOS.map(crearTarjeta)),
+      ...GRUPOS_METODOS.flatMap((grupo) => [
+        el("h2", { class: "inicio-seccion", texto: grupo }),
+        el("div", { class: "inicio-cuadricula" }, METODOS.filter((m) => m.grupo === grupo).map(crearTarjeta)),
+      ]),
       el("div", { class: "inicio-separador" }),
       el("h2", { class: "inicio-seccion", texto: "Práctica" }),
       el("div", { class: "inicio-cuadricula" }, SECCIONES_EXTRA.map(crearTarjeta)),

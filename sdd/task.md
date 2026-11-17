@@ -53,6 +53,10 @@ ciclo, el bloque se borra y solo se conservan las tareas que sigan abiertas.
 
 ---
 
+- [ ] Spec 022 (gráfica primero y guía de valores): visto bueno visual en móvil y escritorio, y confirmar con el profesor que el flujo coincide con lo que pide.
+
+---
+
 ## Specs en curso
 
 Ninguna por ahora.
