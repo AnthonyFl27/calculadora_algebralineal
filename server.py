@@ -44,6 +44,7 @@ from metodos.falsa_posicion import falsa_posicion
 from metodos.newton_raphson import newton_raphson
 from metodos.secante import secante
 from metodos.intervalos import buscar_intervalos
+from metodos.banco import banco_word, intervalo_practica, preparar_ecuacion
 from metodos.determinante import determinante, recomendar_metodo
 from metodos.escenas import (
     escena_determinante,
@@ -62,6 +63,7 @@ from metodos.vectores_matrices import (
     multiplicar_matrices,
     multiplicar_matriz_escalar,
     multiplicar_vector_escalar,
+    parsear_numero,
     resta_matrices,
     resta_vectores,
     suma_matrices,
@@ -118,7 +120,7 @@ def _formatear_estructura(valor, modo):
 
 
 def _matriz_desde_texto(filas):
-    """Convierte la matriz capturada en el navegador a floats."""
+    """Lee enteros, decimales y fracciones de la matriz sin perder precisión."""
 
     matriz = []
 
@@ -134,7 +136,7 @@ def _matriz_desde_texto(filas):
                 )
 
             try:
-                fila_numeros.append(float(texto))
+                fila_numeros.append(parsear_numero(texto))
             except ValueError:
                 raise ValueError(
                     "Complete todos los campos de la matriz con números."
@@ -730,6 +732,7 @@ def _resolver_intervalos(datos):
     f = formatear_real
 
     return {
+        "practica": intervalo_practica(datos["funcion"], r) if datos.get("practica") else None,
         "desde": f(r["desde"]), "hasta": f(r["hasta"]), "paso": f(r["paso"]),
         "tabla": [[f(x), f(v) if v is not None else "no definida"]
                   for x, v in r["tabla"]],
@@ -772,6 +775,7 @@ RUTAS = {
     "/api/secante": _resolver_secante,
     "/api/grafica": _resolver_grafica,
     "/api/intervalos": _resolver_intervalos,
+    "/api/preparar-ecuacion": lambda d: preparar_ecuacion(d.get("texto"), d.get("numero")),
 }
 
 # Cálculo crudo de cada módulo (el mismo que usan las rutas de arriba);
@@ -844,6 +848,7 @@ DESTINO = {
     "/api/secante": "metodos.secante.secante",
     "/api/grafica": "metodos.grafica.curva_ventana",
     "/api/intervalos": "metodos.intervalos.buscar_intervalos",
+    "/api/preparar-ecuacion": "metodos.banco.preparar_ecuacion",
     RUTA_EXPORTAR: "features.exportar.exportar",
 }
 
@@ -1092,6 +1097,8 @@ class Manejador(BaseHTTPRequestHandler):
             self._enviar_archivo(SRC / "web" / "index.html", "text/html; charset=utf-8")
         elif ruta == "/api/estado":
             self._enviar_json({"ok": True})
+        elif ruta == "/api/banco-word":
+            self._enviar_json({"ok": True, "ejercicios": banco_word()})
         elif ruta == "/api/ejercicios":
             ejercicios = catalogo_ejercicios()
             self._enviar_json({

@@ -11,6 +11,8 @@ ciclo, el bloque se borra y solo se conservan las tareas que sigan abiertas.
 
 ## Pendientes
 
+- [ ] Completar las ecuaciones 30–39 y el segundo miembro de 46 y 49 cuando se reciba la versión completa de la guía (spec 022).
+
 - [x] Spec 008 (web adaptable a móviles): visto bueno visual en un iPhone y un
       Android reales (comprobar también que PNG y PDF se descargan o se abren
       desde el aviso "Abrir") y despliegue en Render. Las pruebas automáticas

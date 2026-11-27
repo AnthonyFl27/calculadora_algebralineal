@@ -1,0 +1,3106 @@
+[
+  {
+    "numero": 1,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "-3x -y + 4z + 5w = -6",
+      "3x + 4y -2z + 3w = 16",
+      "-4x + 3y -z + 2w = -12",
+      "-2x -4y + 2z + 5w = -12"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "-3",
+              "-1",
+              "4",
+              "5",
+              "-6"
+            ],
+            [
+              "3",
+              "4",
+              "-2",
+              "3",
+              "16"
+            ],
+            [
+              "-4",
+              "3",
+              "-1",
+              "2",
+              "-12"
+            ],
+            [
+              "-2",
+              "-4",
+              "2",
+              "5",
+              "-12"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 2,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "-x -y + 3z -2w = -18",
+      "6x + 4y + 5z -w = 21",
+      "x -y + 2z + 3w = 9",
+      "-3y + 6z -2w = -21"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "-1",
+              "-1",
+              "3",
+              "-2",
+              "-18"
+            ],
+            [
+              "6",
+              "4",
+              "5",
+              "-1",
+              "21"
+            ],
+            [
+              "1",
+              "-1",
+              "2",
+              "3",
+              "9"
+            ],
+            [
+              "0",
+              "-3",
+              "6",
+              "-2",
+              "-21"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 3,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "6x + 2y + 6z + 6w = -18",
+      "-2x + 5y -3z -w = 21",
+      "-2x -3y + z + 4w = -13",
+      "-2x + 6y + z + 6w = 10"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "6",
+              "2",
+              "6",
+              "6",
+              "-18"
+            ],
+            [
+              "-2",
+              "5",
+              "-3",
+              "-1",
+              "21"
+            ],
+            [
+              "-2",
+              "-3",
+              "1",
+              "4",
+              "-13"
+            ],
+            [
+              "-2",
+              "6",
+              "1",
+              "6",
+              "10"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 4,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "-2x + 2y -2w = -2",
+      "-x -2y -4z -2w = -25",
+      "2x + 3y + 4z + 2w = 31",
+      "x + 2y + 5z -2w = 6"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "-2",
+              "2",
+              "0",
+              "-2",
+              "-2"
+            ],
+            [
+              "-1",
+              "-2",
+              "-4",
+              "-2",
+              "-25"
+            ],
+            [
+              "2",
+              "3",
+              "4",
+              "2",
+              "31"
+            ],
+            [
+              "1",
+              "2",
+              "5",
+              "-2",
+              "6"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 5,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "x + 4y -z + 3w = 6",
+      "3x -2y + z + 3w = 22",
+      "-3x + 4y + 6z + 3w = 41",
+      "-x + 3y + 4z + w = 22"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "4",
+              "-1",
+              "3",
+              "6"
+            ],
+            [
+              "3",
+              "-2",
+              "1",
+              "3",
+              "22"
+            ],
+            [
+              "-3",
+              "4",
+              "6",
+              "3",
+              "41"
+            ],
+            [
+              "-1",
+              "3",
+              "4",
+              "1",
+              "22"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 6,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "3x + 3y + 5z + 6w = 8",
+      "-x + 6y -4z + 2w = -6",
+      "x -y + 2z + 6w = -7",
+      "2x -2y + 4z = 10"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "3",
+              "3",
+              "5",
+              "6",
+              "8"
+            ],
+            [
+              "-1",
+              "6",
+              "-4",
+              "2",
+              "-6"
+            ],
+            [
+              "1",
+              "-1",
+              "2",
+              "6",
+              "-7"
+            ],
+            [
+              "2",
+              "-2",
+              "4",
+              "0",
+              "10"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 7,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "-4x -3y + 2z -2w = -26",
+      "6x + 3y + 2z -3w = 21",
+      "-3x -y + 3z -2w = -21",
+      "4x -y -2z + 4w = 32"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "-4",
+              "-3",
+              "2",
+              "-2",
+              "-26"
+            ],
+            [
+              "6",
+              "3",
+              "2",
+              "-3",
+              "21"
+            ],
+            [
+              "-3",
+              "-1",
+              "3",
+              "-2",
+              "-21"
+            ],
+            [
+              "4",
+              "-1",
+              "-2",
+              "4",
+              "32"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 8,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "-2z -2w = 8",
+      "-2x + 2y -2z + 5w = -22",
+      "-y -3z + 2w = -7",
+      "-4x + 6y -4z + 5w = -26"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "0",
+              "0",
+              "-2",
+              "-2",
+              "8"
+            ],
+            [
+              "-2",
+              "2",
+              "-2",
+              "5",
+              "-22"
+            ],
+            [
+              "0",
+              "-1",
+              "-3",
+              "2",
+              "-7"
+            ],
+            [
+              "-4",
+              "6",
+              "-4",
+              "5",
+              "-26"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 9,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "2z + 4w = 8",
+      "6x -4y -2z + 5w = 11",
+      "-4x + y + z + 2w = -11",
+      "2w = 2"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "0",
+              "0",
+              "2",
+              "4",
+              "8"
+            ],
+            [
+              "6",
+              "-4",
+              "-2",
+              "5",
+              "11"
+            ],
+            [
+              "-4",
+              "1",
+              "1",
+              "2",
+              "-11"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 10,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas:",
+      "-2x + 3z + 4w = 7",
+      "4x + 6y + 3z + 2w = 21",
+      "5x -2y + 3z + 2w = 42",
+      "2x -3y -2z -w = 8"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "-2",
+              "0",
+              "3",
+              "4",
+              "7"
+            ],
+            [
+              "4",
+              "6",
+              "3",
+              "2",
+              "21"
+            ],
+            [
+              "5",
+              "-2",
+              "3",
+              "2",
+              "42"
+            ],
+            [
+              "2",
+              "-3",
+              "-2",
+              "-1",
+              "8"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 11,
+    "lineas": [
+      "Resuelva el siguiente sistema lineal",
+      "2x2 - 3x3 + x4 + 4x5 = -18",
+      "3x1 + 2x3 - 4x4 + x5 = 6",
+      "-2x1 + 5x2 + 3x4 - 2x5 = -2",
+      "4x1 - x2 + 3x3 - 3x5 = 24",
+      "x1 - 3x2 - 2x3 + 5x4 = 4"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "0",
+              "2",
+              "-3",
+              "1",
+              "4",
+              "-18"
+            ],
+            [
+              "3",
+              "0",
+              "2",
+              "-4",
+              "1",
+              "6"
+            ],
+            [
+              "-2",
+              "5",
+              "0",
+              "3",
+              "-2",
+              "-2"
+            ],
+            [
+              "4",
+              "-1",
+              "3",
+              "0",
+              "-3",
+              "24"
+            ],
+            [
+              "1",
+              "-3",
+              "-2",
+              "5",
+              "0",
+              "4"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 12,
+    "lineas": [
+      "Resuelva el sistema lineal de cuatro incógnitas operando de forma exacta (mediante fracciones) o conservando al menos ocho cifras significativas según las orientaciones generales:",
+      "0.5x - 0.75y + 2z – 1/3w = 181/60",
+      "1.5x + y - 2.5z + 2/3w = -0.75",
+      "-x + 0.5y + 3/4z - 2w = 7/30",
+      "2/3x - 2y + 0.5z + 1.25w = 253/120"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "0.5",
+              "-0.75",
+              "2",
+              "-1/3",
+              "181/60"
+            ],
+            [
+              "1.5",
+              "1",
+              "-2.5",
+              "2/3",
+              "-0.75"
+            ],
+            [
+              "-1",
+              "0.5",
+              "3/4",
+              "-2",
+              "7/30"
+            ],
+            [
+              "2/3",
+              "-2",
+              "0.5",
+              "1.25",
+              "253/120"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 13,
+    "lineas": [
+      "Resuelva el siguiente sistema lineal",
+      "12x + 6y + 4z + 3w = 9",
+      "30x + 20y + 15z + 12w = 23",
+      "20x + 15y + 12z + 10w = 16",
+      "105x + 84y + 70z + 60w = 87"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "12",
+              "6",
+              "4",
+              "3",
+              "9"
+            ],
+            [
+              "30",
+              "20",
+              "15",
+              "12",
+              "23"
+            ],
+            [
+              "20",
+              "15",
+              "12",
+              "10",
+              "16"
+            ],
+            [
+              "105",
+              "84",
+              "70",
+              "60",
+              "87"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 14,
+    "lineas": [
+      "Analice y resuelva el siguiente sistema lineal de cuatro incógnitas:",
+      "2x - 3y + z + 4w = 7",
+      "4x - y - 3z + 2w = 5",
+      "-2x + 8y - 6z - 10w = -16",
+      "3x + 2y - 4z + w = 4"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "2",
+              "-3",
+              "1",
+              "4",
+              "7"
+            ],
+            [
+              "4",
+              "-1",
+              "-3",
+              "2",
+              "5"
+            ],
+            [
+              "-2",
+              "8",
+              "-6",
+              "-10",
+              "-16"
+            ],
+            [
+              "3",
+              "2",
+              "-4",
+              "1",
+              "4"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 15,
+    "lineas": [
+      "Coeficientes fraccionarios",
+      "(1/2)x₂ + x₃ − x₄ = 3",
+      "2x₁ + x₂ − x₃ + (1/2)x₄ = 5",
+      "x₁ − x₂ + 2x₃ + x₄ = 1",
+      "(1/2)x₁ + 2x₂ + x₃ − x₄ = 4"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "0",
+              "1/2",
+              "1",
+              "-1",
+              "3"
+            ],
+            [
+              "2",
+              "1",
+              "-1",
+              "1/2",
+              "5"
+            ],
+            [
+              "1",
+              "-1",
+              "2",
+              "1",
+              "1"
+            ],
+            [
+              "1/2",
+              "2",
+              "1",
+              "-1",
+              "4"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 16,
+    "lineas": [
+      "Coeficientes decimales",
+      "0.5x₁ + 1.5x₂ − 0.5x₃ + 2.0x₄ = 4.5",
+      "1.2x₁ − 0.8x₂ + 2.4x₃ + 0.6x₄ = 3.2",
+      "2.1x₁ + 1.0x₂ − 1.3x₃ + 0.5x₄ = −1.7",
+      "−0.7x₁ + 2.2x₂ + 1.1x₄ = 2.6"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "0.5",
+              "1.5",
+              "-0.5",
+              "2.0",
+              "4.5"
+            ],
+            [
+              "1.2",
+              "-0.8",
+              "2.4",
+              "0.6",
+              "3.2"
+            ],
+            [
+              "2.1",
+              "1.0",
+              "-1.3",
+              "0.5",
+              "-1.7"
+            ],
+            [
+              "-0.7",
+              "2.2",
+              "0",
+              "1.1",
+              "2.6"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 17,
+    "lineas": [
+      "Fracciones propias e impropias",
+      "2x₁ + (2/3)x₂ − (1/2)x₃ + x₄ = 2",
+      "(3/4)x₁ + x₂ + (2/5)x₃ − x₄ = 1",
+      "x₁ − (1/3)x₂ + 2x₃ + (1/2)x₄ = 5",
+      "2x₁ + x₂ + (1/4)x₃ + (3/2)x₄ = 6"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "2",
+              "2/3",
+              "-1/2",
+              "1",
+              "2"
+            ],
+            [
+              "3/4",
+              "1",
+              "2/5",
+              "-1",
+              "1"
+            ],
+            [
+              "1",
+              "-1/3",
+              "2",
+              "1/2",
+              "5"
+            ],
+            [
+              "2",
+              "1",
+              "1/4",
+              "3/2",
+              "6"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 18,
+    "lineas": [
+      "Coeficientes decimales mixtos",
+      "1.25x₂ + 2.50x₃ − 0.75x₄ = 2.25",
+      "0.50x₁ − 1.50x₂ + 0.25x₃ + 2.00x₄ = −1.50",
+      "1.75x₁ + 0.50x₂ − 1.00x₃ + 0.25x₄ = 3.00",
+      "−1.00x₁ + 2.25x₂ + 0.75x₃ + 1.50x₄ = 4.25"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "0",
+              "1.25",
+              "2.50",
+              "-0.75",
+              "2.25"
+            ],
+            [
+              "0.50",
+              "-1.50",
+              "0.25",
+              "2.00",
+              "-1.50"
+            ],
+            [
+              "1.75",
+              "0.50",
+              "-1.00",
+              "0.25",
+              "3.00"
+            ],
+            [
+              "-1.00",
+              "2.25",
+              "0.75",
+              "1.50",
+              "4.25"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 19,
+    "lineas": [
+      "Sistema con coeficientes racionales",
+      "x₁ + (3/5)x₂ + x₃ + (1/2)x₄ = 7/5",
+      "(1/4)x₁ − 2x₂ + (3/2)x₃ + x₄ = −2",
+      "2x₁ + (1/3)x₂ − x₃ + (2/3)x₄ = 3",
+      "x₁ − (1/2)x₂ + (1/4)x₃ + 2x₄ = 5"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "3/5",
+              "1",
+              "1/2",
+              "7/5"
+            ],
+            [
+              "1/4",
+              "-2",
+              "3/2",
+              "1",
+              "-2"
+            ],
+            [
+              "2",
+              "1/3",
+              "-1",
+              "2/3",
+              "3"
+            ],
+            [
+              "1",
+              "-1/2",
+              "1/4",
+              "2",
+              "5"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 20,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[   -4      5     -4      5 ]",
+      "[   -3      3     -1      3 ]",
+      "[   -3      5      1     -1 ]",
+      "[    1     -4     -1     -3 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "-4",
+              "5",
+              "-4",
+              "5"
+            ],
+            [
+              "-3",
+              "3",
+              "-1",
+              "3"
+            ],
+            [
+              "-3",
+              "5",
+              "1",
+              "-1"
+            ],
+            [
+              "1",
+              "-4",
+              "-1",
+              "-3"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "-4",
+              "5",
+              "-4",
+              "5"
+            ],
+            [
+              "-3",
+              "3",
+              "-1",
+              "3"
+            ],
+            [
+              "-3",
+              "5",
+              "1",
+              "-1"
+            ],
+            [
+              "1",
+              "-4",
+              "-1",
+              "-3"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 21,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[    3     -3     -1      4 ]",
+      "[    0     -3      0      6 ]",
+      "[    0      0     -2      2 ]",
+      "[   -3     -3      3      3 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "3",
+              "-3",
+              "-1",
+              "4"
+            ],
+            [
+              "0",
+              "-3",
+              "0",
+              "6"
+            ],
+            [
+              "0",
+              "0",
+              "-2",
+              "2"
+            ],
+            [
+              "-3",
+              "-3",
+              "3",
+              "3"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "3",
+              "-3",
+              "-1",
+              "4"
+            ],
+            [
+              "0",
+              "-3",
+              "0",
+              "6"
+            ],
+            [
+              "0",
+              "0",
+              "-2",
+              "2"
+            ],
+            [
+              "-3",
+              "-3",
+              "3",
+              "3"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 22,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[   -3     -4      2      0 ]",
+      "[    1      6     -3      3 ]",
+      "[    1      2      0      5 ]",
+      "[    3      4      3     -2 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "-3",
+              "-4",
+              "2",
+              "0"
+            ],
+            [
+              "1",
+              "6",
+              "-3",
+              "3"
+            ],
+            [
+              "1",
+              "2",
+              "0",
+              "5"
+            ],
+            [
+              "3",
+              "4",
+              "3",
+              "-2"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "-3",
+              "-4",
+              "2",
+              "0"
+            ],
+            [
+              "1",
+              "6",
+              "-3",
+              "3"
+            ],
+            [
+              "1",
+              "2",
+              "0",
+              "5"
+            ],
+            [
+              "3",
+              "4",
+              "3",
+              "-2"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 23,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[   -2      0     -4     -1 ]",
+      "[   -3     -3     -3      0 ]",
+      "[    6     -3      4      2 ]",
+      "[   -2     -3     -1      2 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "-2",
+              "0",
+              "-4",
+              "-1"
+            ],
+            [
+              "-3",
+              "-3",
+              "-3",
+              "0"
+            ],
+            [
+              "6",
+              "-3",
+              "4",
+              "2"
+            ],
+            [
+              "-2",
+              "-3",
+              "-1",
+              "2"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "-2",
+              "0",
+              "-4",
+              "-1"
+            ],
+            [
+              "-3",
+              "-3",
+              "-3",
+              "0"
+            ],
+            [
+              "6",
+              "-3",
+              "4",
+              "2"
+            ],
+            [
+              "-2",
+              "-3",
+              "-1",
+              "2"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 24,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[    1     -3      4      5 ]",
+      "[    2      4      4      2 ]",
+      "[    0     -3     -4     -1 ]",
+      "[    0     -3      3     -3 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "-3",
+              "4",
+              "5"
+            ],
+            [
+              "2",
+              "4",
+              "4",
+              "2"
+            ],
+            [
+              "0",
+              "-3",
+              "-4",
+              "-1"
+            ],
+            [
+              "0",
+              "-3",
+              "3",
+              "-3"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "-3",
+              "4",
+              "5"
+            ],
+            [
+              "2",
+              "4",
+              "4",
+              "2"
+            ],
+            [
+              "0",
+              "-3",
+              "-4",
+              "-1"
+            ],
+            [
+              "0",
+              "-3",
+              "3",
+              "-3"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 25,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[    3     -3      2     -3 ]",
+      "[    3      3      1      5 ]",
+      "[    1      6      6     -1 ]",
+      "[    3     -2      5      1 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "3",
+              "-3",
+              "2",
+              "-3"
+            ],
+            [
+              "3",
+              "3",
+              "1",
+              "5"
+            ],
+            [
+              "1",
+              "6",
+              "6",
+              "-1"
+            ],
+            [
+              "3",
+              "-2",
+              "5",
+              "1"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "3",
+              "-3",
+              "2",
+              "-3"
+            ],
+            [
+              "3",
+              "3",
+              "1",
+              "5"
+            ],
+            [
+              "1",
+              "6",
+              "6",
+              "-1"
+            ],
+            [
+              "3",
+              "-2",
+              "5",
+              "1"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 26,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[    5      6     -2      4 ]",
+      "[   -1      4      1      3 ]",
+      "[    1      6      3      0 ]",
+      "[    6      0     -1      6 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "5",
+              "6",
+              "-2",
+              "4"
+            ],
+            [
+              "-1",
+              "4",
+              "1",
+              "3"
+            ],
+            [
+              "1",
+              "6",
+              "3",
+              "0"
+            ],
+            [
+              "6",
+              "0",
+              "-1",
+              "6"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "5",
+              "6",
+              "-2",
+              "4"
+            ],
+            [
+              "-1",
+              "4",
+              "1",
+              "3"
+            ],
+            [
+              "1",
+              "6",
+              "3",
+              "0"
+            ],
+            [
+              "6",
+              "0",
+              "-1",
+              "6"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 27,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[    5      6      1      2 ]",
+      "[    6      6      2     -1 ]",
+      "[   -3     -3      4     -2 ]",
+      "[   -3      1      3      6 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "5",
+              "6",
+              "1",
+              "2"
+            ],
+            [
+              "6",
+              "6",
+              "2",
+              "-1"
+            ],
+            [
+              "-3",
+              "-3",
+              "4",
+              "-2"
+            ],
+            [
+              "-3",
+              "1",
+              "3",
+              "6"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "5",
+              "6",
+              "1",
+              "2"
+            ],
+            [
+              "6",
+              "6",
+              "2",
+              "-1"
+            ],
+            [
+              "-3",
+              "-3",
+              "4",
+              "-2"
+            ],
+            [
+              "-3",
+              "1",
+              "3",
+              "6"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 28,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[    2     -1     -3      5 ]",
+      "[   -3     -4      0      1 ]",
+      "[    0     -3     -1      6 ]",
+      "[    5      4      1      2 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "2",
+              "-1",
+              "-3",
+              "5"
+            ],
+            [
+              "-3",
+              "-4",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "-3",
+              "-1",
+              "6"
+            ],
+            [
+              "5",
+              "4",
+              "1",
+              "2"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "2",
+              "-1",
+              "-3",
+              "5"
+            ],
+            [
+              "-3",
+              "-4",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "-3",
+              "-1",
+              "6"
+            ],
+            [
+              "5",
+              "4",
+              "1",
+              "2"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 29,
+    "lineas": [
+      "Dada la matriz A, calcule su determinante y su matriz inversa:",
+      "[   -4     -2     -4      5 ]",
+      "[   -2      2      1      4 ]",
+      "[    2      0      2      4 ]",
+      "[    5      3     -2     -4 ]"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Determinante",
+        "metodo": "determinante",
+        "datos": {
+          "matriz": [
+            [
+              "-4",
+              "-2",
+              "-4",
+              "5"
+            ],
+            [
+              "-2",
+              "2",
+              "1",
+              "4"
+            ],
+            [
+              "2",
+              "0",
+              "2",
+              "4"
+            ],
+            [
+              "5",
+              "3",
+              "-2",
+              "-4"
+            ]
+          ],
+          "metodo": "lu"
+        }
+      },
+      {
+        "etiqueta": "Inversa",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz": [
+            [
+              "-4",
+              "-2",
+              "-4",
+              "5"
+            ],
+            [
+              "-2",
+              "2",
+              "1",
+              "4"
+            ],
+            [
+              "2",
+              "0",
+              "2",
+              "4"
+            ],
+            [
+              "5",
+              "3",
+              "-2",
+              "-4"
+            ]
+          ]
+        },
+        "categoria": "inversa"
+      }
+    ],
+    "motivo": "Calcula primero el determinante. Si es distinto de cero, puedes obtener la inversa con la misma matriz."
+  },
+  {
+    "numero": 30,
+    "lineas": [
+      "Localice una raíz real y determine un intervalo inicial que permita sustentar la búsqueda. Explique por qué el intervalo o los valores iniciales seleccionados son apropiados."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 31,
+    "lineas": [
+      "Encuentre una raíz positiva."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 32,
+    "lineas": [
+      "Determine una raíz real en el intervalo positivo.."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 33,
+    "lineas": [
+      "Determine la raíz positiva. Tenga en cuenta el dominio de la función y justifique las aproximaciones iniciales."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 34,
+    "lineas": [
+      "Encuentre una raíz positiva."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 35,
+    "lineas": [
+      "Determine una raíz real dentro del dominio de la función."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 36,
+    "lineas": [
+      "Encuentre una raíz positiva"
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 37,
+    "lineas": [
+      "Determine la raíz real."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 38,
+    "lineas": [
+      "Determine una raíz positiva. Si identifica más de una raíz, especifique cuál está aproximando."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 39,
+    "lineas": [
+      "Encuentre una raíz positiva no trivial. Evite considerar x=0 como respuesta."
+    ],
+    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
+    "acciones": [],
+    "motivo": ""
+  },
+  {
+    "numero": 40,
+    "lineas": [
+      "Ecuación: ln(x) + sen(x) = 1.2",
+      "Método sugerido: Bisección o falsa posición"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "ln(x) + sen(x) - (1.2)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "1.2",
+          "b": "1.3"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "ln(x) + sen(x) - (1.2)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "1.2",
+          "b": "1.3"
+        }
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
+  },
+  {
+    "numero": 41,
+    "lineas": [
+      "Ecuación: e^(−x) + cos(x) = 0.5",
+      "Método sugerido: Secante."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "e^(-x) + cos(x) - (0.5)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "1",
+          "x1": "1.5"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "La secante usa dos aproximaciones iniciales y evita calcular la derivada."
+  },
+  {
+    "numero": 42,
+    "lineas": [
+      "Ecuación: x² − 3 sen(x) − ln(x + 2) = 0",
+      "Método sugerido: Newton-Raphson"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^2 - 3 sen(x) - ln(x + 2)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "2",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      }
+    ],
+    "motivo": "Newton-Raphson calcula la tangente con la derivada automática. La aproximación inicial está dentro del dominio."
+  },
+  {
+    "numero": 43,
+    "lineas": [
+      "Ecuación: e^(x/2) + sen(2x) = 3",
+      "Método sugerido: Bisección o falsa posición"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "e^(x/2) + sen(2x) - (3)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "2.6",
+          "b": "2.7"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "e^(x/2) + sen(2x) - (3)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "2.6",
+          "b": "2.7"
+        }
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
+  },
+  {
+    "numero": 44,
+    "lineas": [
+      "Ecuación: ln(x + 3) + cos(x) = x/2",
+      "Método sugerido: Secante."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "ln(x + 3) + cos(x) - (x/2)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "1",
+          "x1": "2"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "La secante usa dos aproximaciones iniciales y evita calcular la derivada."
+  },
+  {
+    "numero": 45,
+    "lineas": [
+      "Ecuación: sen(x) / ln(x) = 1",
+      "Método sugerido: Bisección."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "sen(x) / ln(x) - (1)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "2.2",
+          "b": "2.3"
+        }
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
+  },
+  {
+    "numero": 46,
+    "lineas": [
+      "Ecuación: sqrt((2x^3)/((x-3)))",
+      "Método sugerido: Falsa posición.."
+    ],
+    "falta": "El radical aparece sin segundo miembro. Completa la igualdad del ejercicio.",
+    "acciones": [],
+    "motivo": "",
+    "aperturaManual": {
+      "metodo": "falsa-posicion",
+      "etiqueta": "Falsa posición",
+      "datos": {
+        "tolerancia": "0.000001",
+        "max_iter": "100"
+      }
+    }
+  },
+  {
+    "numero": 47,
+    "lineas": [
+      "Ecuación: e^(1/x) + 2x / tan(x) = 2",
+      "Método sugerido: Newton"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "e^(1/x) + 2x / tan(x) - (2)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "2",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      }
+    ],
+    "motivo": "Newton-Raphson calcula la tangente con la derivada automática. La aproximación inicial está dentro del dominio."
+  },
+  {
+    "numero": 48,
+    "lineas": [
+      "Ecuación: ln(x + 1) / (x² − 4) = −0.1",
+      "Método sugerido: Bisección"
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "ln(x + 1) / (x^2 - 4) - (-0.1)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.4",
+          "b": "0.5"
+        }
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
+  },
+  {
+    "numero": 49,
+    "lineas": [
+      "Ecuación: sqrt((x+4)/(x-1))",
+      "Método sugerido: Bisección."
+    ],
+    "falta": "El radical aparece sin segundo miembro. Completa la igualdad del ejercicio.",
+    "acciones": [],
+    "motivo": "",
+    "aperturaManual": {
+      "metodo": "biseccion",
+      "etiqueta": "Bisección",
+      "datos": {
+        "tolerancia": "0.000001",
+        "max_iter": "100"
+      }
+    }
+  },
+  {
+    "numero": 50,
+    "lineas": [
+      "Plan de producción con cuatro variables y tres restricciones (3 ecuaciones, 4 incógnitas)",
+      "2x1 + x₂ − x₃ + 3x₄ = 8",
+      "X1 − 2x₂ + 2x₃ + x₄ = −1",
+      "3x1 + x₂ + x₃ − 2x₄ = 5",
+      "Se solicita: Identifique las variables libres, si existen, y exprese la solución paramétrica."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "2",
+              "1",
+              "-1",
+              "3",
+              "8"
+            ],
+            [
+              "1",
+              "-2",
+              "2",
+              "1",
+              "-1"
+            ],
+            [
+              "3",
+              "1",
+              "1",
+              "-2",
+              "5"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 51,
+    "lineas": [
+      "Distribución de carga entre cuatro centros (5 ecuaciones, 4 incógnitas)",
+      "X1 + x₂ + x₃ + x₄ = 10",
+      "2x1 − x₂ + x₃ + 2x₄ = 7",
+      "X1 + 2x₂ − x₃ + x₄ = 4",
+      "3x1 + x₂ + 2x₃ + 3x₄ = 17",
+      "2x1 + 3x₂ + x₃ + 3x₄ = 14",
+      "Se solicita: Determine si las cinco condiciones pueden satisfacerse simultáneamente. Si el sistema es incompatible, identifique la contradicción."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "1",
+              "1",
+              "1",
+              "10"
+            ],
+            [
+              "2",
+              "-1",
+              "1",
+              "2",
+              "7"
+            ],
+            [
+              "1",
+              "2",
+              "-1",
+              "1",
+              "4"
+            ],
+            [
+              "3",
+              "1",
+              "2",
+              "3",
+              "17"
+            ],
+            [
+              "2",
+              "3",
+              "1",
+              "3",
+              "14"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 52,
+    "lineas": [
+      "Balance de materiales en cinco procesos (4 ecuaciones, 5 incógnitas)",
+      "X1 + 2x₂ − x₃ + x₄ + x₅ = 6",
+      "2x1 − x₂ + x₃ + 3x₄ − x₅ = 2",
+      "3x1 + x₂ + 2x₃ − x₄ + 2x₅ = 9",
+      "X1 + 3x₂ + x₃ + 2x₄ + x₅ = 8",
+      "Se solicita: La solución general si el sistema es compatible."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "2",
+              "-1",
+              "1",
+              "1",
+              "6"
+            ],
+            [
+              "2",
+              "-1",
+              "1",
+              "3",
+              "-1",
+              "2"
+            ],
+            [
+              "3",
+              "1",
+              "2",
+              "-1",
+              "2",
+              "9"
+            ],
+            [
+              "1",
+              "3",
+              "1",
+              "2",
+              "1",
+              "8"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 53,
+    "lineas": [
+      "Asignación de personal a cuatro áreas (6 ecuaciones, 4 incógnitas)",
+      "X1 + x₂ + x₃ + x₄ = 12",
+      "2x1 − x₂ + x₃ + x₄ = 8",
+      "X1 + 2x₂ − x₃ + x₄ = 5",
+      "3x1 + x₂ + 2x₃ + 2x₄ = 21",
+      "2x₁ + x₂ + x₃ + 3x₄ = 18",
+      "X1 − x₂ + x₃ − x₄ = 1",
+      "Se solicita: Resolver."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "1",
+              "1",
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "-1",
+              "1",
+              "1",
+              "8"
+            ],
+            [
+              "1",
+              "2",
+              "-1",
+              "1",
+              "5"
+            ],
+            [
+              "3",
+              "1",
+              "2",
+              "2",
+              "21"
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "3",
+              "18"
+            ],
+            [
+              "1",
+              "-1",
+              "1",
+              "-1",
+              "1"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 54,
+    "lineas": [
+      "Mezcla de cinco componentes con tres restricciones (3 ecuaciones, 5 incógnitas)",
+      "X1 + x₂ + x₃ + x₄ + x₅ = 20",
+      "2x1 − x₂ + 3x₃ + x₄ − 2x₅ = 4",
+      "X1 + 3x₂ − x₃ + 2x₄ + x₅ = 11",
+      "Se solicita: Determine el número de variables libres y escriba la solución en forma paramétrica."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Resolver el sistema",
+        "metodo": "sistema",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "20"
+            ],
+            [
+              "2",
+              "-1",
+              "3",
+              "1",
+              "-2",
+              "4"
+            ],
+            [
+              "1",
+              "3",
+              "-1",
+              "2",
+              "1",
+              "11"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "numero": 55,
+    "lineas": [
+      "Matrices de orden 2×3",
+      "A = [[1, −2, 3], [0, 4, 5]]",
+      "B = [[3, 1, −1], [2, −2, 4]]",
+      "Calcule A + B y A − B."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "A+B",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "1",
+              "-2",
+              "3"
+            ],
+            [
+              "0",
+              "4",
+              "5"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "3",
+              "1",
+              "-1"
+            ],
+            [
+              "2",
+              "-2",
+              "4"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Suma",
+        "operandos": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "etiqueta": "A-B",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "1",
+              "-2",
+              "3"
+            ],
+            [
+              "0",
+              "4",
+              "5"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "3",
+              "1",
+              "-1"
+            ],
+            [
+              "2",
+              "-2",
+              "4"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Resta",
+        "operandos": [
+          "A",
+          "B"
+        ]
+      }
+    ],
+    "motivo": "Las matrices tienen las mismas dimensiones. Cada apartado opera entrada por entrada."
+  },
+  {
+    "numero": 56,
+    "lineas": [
+      "Matrices de orden 3×2",
+      "A = [[2, 0], [−1, 3], [4, 2]]",
+      "B = [[−3, 5], [2, 1], [0, −4]]",
+      "C = [[1, 2], [0, −2], [3, 1]]",
+      "Calcule A + B, A − C y A + B + C."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "A+B",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "2",
+              "0"
+            ],
+            [
+              "-1",
+              "3"
+            ],
+            [
+              "4",
+              "2"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "-3",
+              "5"
+            ],
+            [
+              "2",
+              "1"
+            ],
+            [
+              "0",
+              "-4"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Suma",
+        "operandos": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "etiqueta": "A-C",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "2",
+              "0"
+            ],
+            [
+              "-1",
+              "3"
+            ],
+            [
+              "4",
+              "2"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              "-2"
+            ],
+            [
+              "3",
+              "1"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Resta",
+        "operandos": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "etiqueta": "A+B+C",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "-1",
+              "5"
+            ],
+            [
+              "1",
+              "4"
+            ],
+            [
+              "4",
+              "-2"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              "-2"
+            ],
+            [
+              "3",
+              "1"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Suma",
+        "operandos": [
+          "A+B",
+          "C"
+        ]
+      }
+    ],
+    "motivo": "Las matrices tienen las mismas dimensiones. Cada apartado opera entrada por entrada."
+  },
+  {
+    "numero": 57,
+    "lineas": [
+      "Matrices de orden 2×4",
+      "A = [[1, 0, −2, 3], [4, −1, 2, 0]]",
+      "B = [[−2, 3, 1, 2], [0, 5, −3, 4]]",
+      "Calcule 2A + B y A − 3B."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "2A+B",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "2",
+              "0",
+              "-4",
+              "6"
+            ],
+            [
+              "8",
+              "-2",
+              "4",
+              "0"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "-2",
+              "3",
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              "5",
+              "-3",
+              "4"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Suma",
+        "operandos": [
+          "2A",
+          "B"
+        ]
+      },
+      {
+        "etiqueta": "A-3B",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "1",
+              "0",
+              "-2",
+              "3"
+            ],
+            [
+              "4",
+              "-1",
+              "2",
+              "0"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "-6",
+              "9",
+              "3",
+              "6"
+            ],
+            [
+              "0",
+              "15",
+              "-9",
+              "12"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Resta",
+        "operandos": [
+          "A",
+          "3B"
+        ]
+      }
+    ],
+    "motivo": "Las matrices tienen las mismas dimensiones. Cada apartado opera entrada por entrada."
+  },
+  {
+    "numero": 58,
+    "lineas": [
+      "Matrices de orden 4×2",
+      "A = [[1, 2], [0, −1], [3, 4], [−2, 5]]",
+      "B = [[2, −3], [4, 1], [−1, 0], [3, 2]]",
+      "Calcule A + B y 2A − B."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "A+B",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              "-1"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "-2",
+              "5"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "2",
+              "-3"
+            ],
+            [
+              "4",
+              "1"
+            ],
+            [
+              "-1",
+              "0"
+            ],
+            [
+              "3",
+              "2"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Suma",
+        "operandos": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "etiqueta": "2A-B",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "2",
+              "4"
+            ],
+            [
+              "0",
+              "-2"
+            ],
+            [
+              "6",
+              "8"
+            ],
+            [
+              "-4",
+              "10"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "2",
+              "-3"
+            ],
+            [
+              "4",
+              "1"
+            ],
+            [
+              "-1",
+              "0"
+            ],
+            [
+              "3",
+              "2"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Resta",
+        "operandos": [
+          "2A",
+          "B"
+        ]
+      }
+    ],
+    "motivo": "Las matrices tienen las mismas dimensiones. Cada apartado opera entrada por entrada."
+  },
+  {
+    "numero": 59,
+    "lineas": [
+      "Matrices de orden 3×4",
+      "A = [[1, 2, 0, −1], [3, −2, 4, 1], [0, 5, −3, 2]]",
+      "B = [[−1, 0, 2, 3], [2, 1, −1, 0], [4, −2, 1, −3]]",
+      "C = [[2, 1, −2, 0], [−1, 3, 0, 2], [1, 0, 4, −1]]",
+      "Calcule A + B, B − C y A + B + C."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "A+B",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "1",
+              "2",
+              "0",
+              "-1"
+            ],
+            [
+              "3",
+              "-2",
+              "4",
+              "1"
+            ],
+            [
+              "0",
+              "5",
+              "-3",
+              "2"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "-1",
+              "0",
+              "2",
+              "3"
+            ],
+            [
+              "2",
+              "1",
+              "-1",
+              "0"
+            ],
+            [
+              "4",
+              "-2",
+              "1",
+              "-3"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Suma",
+        "operandos": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "etiqueta": "B-C",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "-1",
+              "0",
+              "2",
+              "3"
+            ],
+            [
+              "2",
+              "1",
+              "-1",
+              "0"
+            ],
+            [
+              "4",
+              "-2",
+              "1",
+              "-3"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "2",
+              "1",
+              "-2",
+              "0"
+            ],
+            [
+              "-1",
+              "3",
+              "0",
+              "2"
+            ],
+            [
+              "1",
+              "0",
+              "4",
+              "-1"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Resta",
+        "operandos": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "etiqueta": "A+B+C",
+        "metodo": "vectores-matrices",
+        "datos": {
+          "matriz_a": [
+            [
+              "0",
+              "2",
+              "2",
+              "2"
+            ],
+            [
+              "5",
+              "-1",
+              "3",
+              "1"
+            ],
+            [
+              "4",
+              "3",
+              "-2",
+              "-1"
+            ]
+          ],
+          "matriz_b": [
+            [
+              "2",
+              "1",
+              "-2",
+              "0"
+            ],
+            [
+              "-1",
+              "3",
+              "0",
+              "2"
+            ],
+            [
+              "1",
+              "0",
+              "4",
+              "-1"
+            ]
+          ]
+        },
+        "categoria": "matrices",
+        "operacion": "Suma",
+        "operandos": [
+          "A+B",
+          "C"
+        ]
+      }
+    ],
+    "motivo": "Las matrices tienen las mismas dimensiones. Cada apartado opera entrada por entrada."
+  },
+  {
+    "numero": 60,
+    "lineas": [
+      "Tres vectores en R³",
+      "V1 = (1, 2, 0),  v₂ = (0, 1, 3),  v₃ = (2, 5, 3)",
+      "Se solicita: Determine si el conjunto es linealmente independiente. Si es dependiente, encuentre una relación no trivial."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Independencia lineal",
+        "metodo": "gauss-jordan",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "0",
+              "2",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "5",
+              "0"
+            ],
+            [
+              "0",
+              "3",
+              "3",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "motivo": "Cada columna es un vector. Si el sistema homogéneo tiene alguna variable libre, los vectores son dependientes. Si solo admite la solución cero, son independientes."
+  },
+  {
+    "numero": 61,
+    "lineas": [
+      "Cuatro vectores en R³",
+      "V1 = (1, 0, 2),  v₂ = (0, 1, −1),",
+      "V3 = (2, 1, 3),  v₄ = (1, −1, 0)",
+      "Se solicita: Determine si el conjunto es independiente o dependiente. Verifique algebraicamente su conclusión."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Independencia lineal",
+        "metodo": "gauss-jordan",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "0",
+              "2",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "1",
+              "-1",
+              "0"
+            ],
+            [
+              "2",
+              "-1",
+              "3",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "motivo": "Cada columna es un vector. Si el sistema homogéneo tiene alguna variable libre, los vectores son dependientes. Si solo admite la solución cero, son independientes."
+  },
+  {
+    "numero": 62,
+    "lineas": [
+      "Tres vectores en R⁴",
+      "V1 = (1, 0, 2, −1),  v₂ = (0, 1, 1, 2),",
+      "V3 = (2, 1, 5, 0)",
+      "Se solicita: Construya la matriz asociada y determine si existe una combinación lineal no trivial que produzca el vector cero."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Independencia lineal",
+        "metodo": "gauss-jordan",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "0",
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "5",
+              "0"
+            ],
+            [
+              "-1",
+              "2",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "motivo": "Cada columna es un vector. Si el sistema homogéneo tiene alguna variable libre, los vectores son dependientes. Si solo admite la solución cero, son independientes."
+  },
+  {
+    "numero": 63,
+    "lineas": [
+      "Cuatro vectores en R⁴",
+      "V1 = (1, 2, 0, 1),  v₂ = (0, 1, 1, −1),",
+      "V3 = (2, 0, 1, 3),  v₄ = (1, 3, 1, 0)",
+      "Se solicita: Determine la independencia lineal mediante reducción por filas. Si son dependientes, exprese un vector como combinación lineal de los restantes."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Independencia lineal",
+        "metodo": "gauss-jordan",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "0",
+              "2",
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "0",
+              "3",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "3",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "motivo": "Cada columna es un vector. Si el sistema homogéneo tiene alguna variable libre, los vectores son dependientes. Si solo admite la solución cero, son independientes."
+  },
+  {
+    "numero": 64,
+    "lineas": [
+      "Cinco vectores en R⁴",
+      "V1 = (1, 0, 1, 2),  v₂ = (0, 1, −1, 1),",
+      "V3 = (2, 1, 0, 3),  v₄ = (1, −1, 2, 0),",
+      "V5 = (3, 0, 1, 4)",
+      "Se solicita: Determine si el conjunto es linealmente independiente. Justifique usando el rango y obtenga una relación de dependencia si corresponde."
+    ],
+    "acciones": [
+      {
+        "etiqueta": "Independencia lineal",
+        "metodo": "gauss-jordan",
+        "datos": {
+          "matriz": [
+            [
+              "1",
+              "0",
+              "2",
+              "1",
+              "3",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "1",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "0",
+              "2",
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "3",
+              "0",
+              "4",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "motivo": "Cada columna es un vector. Si el sistema homogéneo tiene alguna variable libre, los vectores son dependientes. Si solo admite la solución cero, son independientes."
+  }
+]

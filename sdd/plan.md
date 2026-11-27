@@ -202,6 +202,7 @@ en `sdd/task.md`.
 | 019 | `sdd/specs/v3/019-newton-raphson.md` | Método de Newton-Raphson (método abierto, con derivada simbólica) | implementado |
 | 020 | `sdd/specs/v3/020-secante.md` | Método de la secante (método abierto, sin derivada, con dos valores iniciales) | implementado |
 | 021 | `sdd/specs/v3/021-intervalos-adaptables.md` | Búsqueda adaptable de intervalos | implementado |
+| 022 | `sdd/specs/v3/022-banco-desde-inicio.md` | Banco del Word y apertura del método desde Inicio | implementado |
 
 Esta tabla es el único seguimiento de módulos: se actualiza cada vez que se
 agrega una spec nueva (estado `pendiente`) o se cierra el ciclo de una

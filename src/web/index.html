@@ -541,6 +541,37 @@
     cursor: default;
   }
 
+  .guia-entrada {
+    margin: 1rem auto; padding: 1rem; width: 100%; max-width: 850px;
+    box-sizing: border-box; text-align: left; color: var(--texto);
+    background: var(--input-fondo); border: 1px solid var(--borde-input); border-radius: 8px;
+  }
+  .guia-entrada label { display: block; margin-bottom: .5rem; font-weight: bold; }
+  .guia-entrada textarea {
+    display: block; width: 100%; box-sizing: border-box; resize: vertical; padding: .65rem;
+    font: inherit; font-size: 16px; color: var(--texto); background: var(--input-fondo);
+    border: 1px solid var(--borde-input); border-radius: 4px;
+  }
+  .guia-entrada button { margin: .5rem .5rem 0 0; min-height: 44px; }
+  .guia-entrada p:empty, .guia-numero p:empty { display: none; }
+  .guia-entrada-inicio { max-width: 30rem; padding: .75rem; }
+  .guia-entrada-inicio textarea { min-height: 44px; padding: .5rem; }
+  .guia-numero {
+    margin: 1rem auto; width: fit-content; max-width: 100%; box-sizing: border-box;
+    padding: .75rem 1rem; text-align: left; border: 1px solid var(--borde-input);
+    border-radius: 8px; background: var(--input-fondo);
+  }
+  .guia-numero label { font-weight: bold; }
+  .guia-numero-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
+  .guia-numero input, .guia-numero-discreto input { width: 5em; font-size: 16px; }
+  .guia-numero-discreto { margin: .75rem 0; text-align: right; }
+  .guia-numero-discreto input { width: 3.5em; min-height: 44px; box-sizing: border-box; }
+  .guia-numero-discreto p:empty { display: none; }
+  .guia-numero input, .guia-numero button { min-height: 44px; box-sizing: border-box; }
+  .guia-numero p { margin: .4rem 0 0; }
+  .guia-apartados { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .75rem 0; }
+  .guia-apartados button { min-height: 44px; }
+
   .btn-grande {
     font-size: 14px;
     font-weight: bold;
@@ -2424,7 +2455,16 @@
     exportable = null;
     menuExportar = null;
     panel.innerHTML = "";
-    panel.appendChild(metodo.vista(ejercicio));
+    const vista = metodo.vista(ejercicio);
+    if (METODOS.includes(metodo) && metodo.clave !== "vectores-matrices") {
+      const atajo = entradaGuia(null, "rellenar", ficha => {
+        const apartado = apartadoParaMetodo(ficha, metodo.clave, ejercicio);
+        if (apartado) abrirApartado(ficha, apartado);
+        else seleccionarGuia(ficha);
+      });
+      vista.querySelector(".resultado-panel").before(atajo);
+    }
+    panel.appendChild(vista);
     // El menú de exportar solo aparece en las vistas con resultado exportable.
     if (metodo.exportar) {
       menuExportar = crearMenuExportar();
@@ -2977,7 +3017,7 @@
       entradaEcuaciones.value = String(matriz.length);
       entradaVariables.value = String(matriz[0].length - 1);
       crearMatriz();
-      llenarEntradas(entradasMatriz, matriz);
+      if (!ejercicio.entradaManual) llenarEntradas(entradasMatriz, matriz);
     }
 
     return contenedor;
@@ -3801,8 +3841,10 @@
           columnasB.value = String(d.matriz_b[0].length);
         }
         crearCamposMatrices();
-        llenarEntradas(entradasMatrizA, d.matriz_a);
-        if (d.matriz_b) llenarEntradas(entradasMatrizB, d.matriz_b);
+        if (!ej.entradaManual) {
+          llenarEntradas(entradasMatrizA, d.matriz_a);
+          if (d.matriz_b) llenarEntradas(entradasMatrizB, d.matriz_b);
+        }
         if (d.escalar !== undefined) entradaEscalarMatriz.value = d.escalar;
         activarPestana(botonTabMatrices, contenidoMatrices);
       } else if (ej.categoria === "ecuacion-matricial") {
@@ -3816,8 +3858,21 @@
       } else if (ej.categoria === "inversa") {
         inversaN.value = String(d.matriz.length);
         crearCamposInversa();
-        llenarEntradas(entradasInversa, d.matriz);
+        if (!ej.entradaManual) llenarEntradas(entradasInversa, d.matriz);
         activarPestana(botonTabInversa, contenidoInversa);
+      }
+    }
+
+    function rellenarDesdeBanco(ficha) {
+      const mismoEjercicio = ejercicio?.numeroGuia === ficha.numero;
+      const accion = apartadoParaMetodo(ficha, "vectores-matrices", ejercicio);
+      if (accion && (!ejercicio?.numeroGuia || mismoEjercicio)) {
+        cargarEjercicio(accion);
+        exportable = null;
+      } else if (accion) {
+        abrirApartado(ficha, accion);
+      } else {
+        seleccionarGuia(ficha);
       }
     }
 
@@ -3826,6 +3881,7 @@
       tabs,
       panelTabs,
       formato,
+      entradaGuia(null, "rellenar", rellenarDesdeBanco),
       panelResultado,
     ]);
   }
@@ -4153,14 +4209,13 @@
     async function cargarEjercicio(ej) {
       entradaN.value = String(ej.datos.matriz.length);
       if (await crearCampos()) {
-        llenarEntradas(entradas, ej.datos.matriz);
+        if (!ej.entradaManual) llenarEntradas(entradas, ej.datos.matriz);
         if (ej.datos.metodo && recomendacion[`${ej.datos.metodo}_disponible`]) elegirMetodo(ej.datos.metodo);
       }
     }
 
-    crearCampos().then(() => {
-      if (ejercicio && ejercicio.datos) cargarEjercicio(ejercicio);
-    });
+    if (ejercicio?.datos) cargarEjercicio(ejercicio);
+    else crearCampos();
 
     return el("div", {}, [
       el("div", { class: "titulo", texto: "Determinante" }),
@@ -5641,13 +5696,15 @@
       if (busquedaAutomatica) return busquedaAutomatica;
 
       const vigente = () => busquedaAutomatica === consulta && !extremosManuales;
-      const consulta = llamarApi("/api/intervalos", { funcion }).then((respuesta) => {
+      const consulta = llamarApi("/api/intervalos", { funcion, practica: tipo === "biseccion" }).then((respuesta) => {
         if (!vigente()) return;
-        const [intervalo] = respuesta.intervalos;
+        const intervalo = tipo === "biseccion" ? respuesta.practica : respuesta.intervalos[0];
         if (intervalo) {
           entradaA.value = intervalo.a;
           entradaB.value = intervalo.b;
-          avisarIntervalo("Intervalo sugerido: f(a) y f(b) tienen signos opuestos. La revisión numérica no detectó discontinuidades.");
+          avisarIntervalo(tipo === "biseccion"
+            ? "Los extremos tienen signos opuestos y el primer punto medio permite seguir practicando. Puedes cambiar ambos valores."
+            : "Intervalo sugerido: f(a) y f(b) tienen signos opuestos. La revisión numérica no detectó discontinuidades.");
         } else if (respuesta.raices_exactas.length) {
           avisarIntervalo("Se encontró una raíz en x = " + respuesta.raices_exactas[0] + ". Puedes escribir los extremos si necesitas aplicar el método.");
         } else {
@@ -5867,18 +5924,14 @@
     /* Ejercicio de práctica: carga los datos sin calcular. */
     if (ejercicio && ejercicio.datos) {
       const d = ejercicio.datos;
-      entradaFuncion.value = d.funcion;
-      extremosManuales = true;
       if (permiteSecante && ejercicio.variante === "secante") elegirVariante(true);
-      if (cfg.secante) {
-        entradaA.value = d.x0;
-        entradaB.value = d.x1;
-      } else if (cfg.abierto) {
-        entradaA.value = d.x0;
-        entradaDerivada.value = d.derivada;
-      } else {
-        entradaA.value = d.a;
-        entradaB.value = d.b;
+      if (!ejercicio.entradaManual) {
+        entradaFuncion.value = d.funcion;
+        extremosManuales = true;
+        entradaA.value = cfg.abierto ? d.x0 : d.a;
+        if (cfg.secante) entradaB.value = d.x1;
+        else if (cfg.abierto) entradaDerivada.value = d.derivada;
+        else entradaB.value = d.b;
       }
       entradaE.value = d.tolerancia;
       entradaIter.value = d.max_iter;
@@ -5957,6 +6010,8 @@
       }
 
       estado.remove();
+      cuadricula.appendChild(el("button", { class: "inicio-tarjeta", texto: "Banco del Word · 64 ejercicios",
+        onclick: () => listarGuia(contenido, mostrarEleccion) }));
       for (const { clave, nombre } of catalogo.metodos) {
         const metodo = METODOS.find((m) => m.clave === clave);
         const cantidad = catalogo.ejercicios[clave].length;
@@ -6019,6 +6074,200 @@
      VISTA: INICIO
      ========================================================== */
 
+  let bancoPendiente;
+  function obtenerBanco() {
+    if (!bancoPendiente) {
+      bancoPendiente = fetch("/api/banco-word").then(async respuesta => {
+        if (!respuesta.ok) throw new Error();
+        return (await respuesta.json()).ejercicios;
+      }).catch(() => {
+        bancoPendiente = null;
+        throw new Error("No se pudo leer el banco del servidor. Vuelve a intentarlo.");
+      });
+    }
+    return bancoPendiente;
+  }
+
+  function claveEnunciado(texto) {
+    return texto.toLowerCase().replace(/²/g, "^2").replace(/³/g, "^3")
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[−–]/g, "-")
+      .replace(/\s+/g, "").replace(/sen\(/g, "sin(").replace(/(\d)\*(?=[a-z(])/g, "$1")
+      .replace(/^ecuacion:/, "")
+      .replace(/[.:]+$/, "");
+  }
+
+  const numeroGuia = /^(?:ejercicio\s*(?:n[º°.]?\s*)?|#)?(\d{1,2})([.)]?)$/i;
+
+  function identificar(banco, texto) {
+    const numero = texto.trim().match(numeroGuia);
+    if (numero) return banco.filter(e => e.numero === Number(numero[1]));
+    const encabezado = texto.trim().match(/^(?:ejercicio\s+)?(\d{1,2})[.)]\s+([\s\S]+)$/i);
+    const clave = claveEnunciado(encabezado ? encabezado[2] : texto);
+    if (!clave) return [];
+    return banco.filter(e => {
+      if (encabezado && e.numero !== Number(encabezado[1])) return false;
+      const lineas = e.lineas;
+      const datos = lineas.filter(l => !/^(Se solicita|Método sugerido|Calcule)/i.test(l));
+      const opciones = [lineas.join(" "), e.numero + ". " + lineas.join(" "), datos.join(" "),
+        datos.slice(1).join(" "), lineas[0]];
+      const funcion = e.acciones[0]?.datos.funcion;
+      if (funcion) opciones.push(funcion, funcion + " = 0", "f(x) = " + funcion);
+      return opciones.some(s => claveEnunciado(s) === clave);
+    });
+  }
+
+  function apartadoParaMetodo(ficha, clave, ejercicio) {
+    const acciones = ficha.acciones.filter(accion => accion.metodo === clave);
+    if (ficha.numero === ejercicio?.numeroGuia) {
+      return acciones.find(accion => accion.etiqueta === ejercicio.etiqueta) || acciones[0];
+    }
+    return acciones[0];
+  }
+
+  function abrirApartado(ej, accion, entradaManual = false) {
+    const metodo = METODOS.find(m => m.clave === accion.metodo);
+    mostrarVista(metodo, { ...accion, entradaManual, numeroGuia: ej.numero });
+    const apartados = (ej.acciones || []).filter(otra => otra !== accion);
+    if (apartados.length) {
+      panel.appendChild(el("div", { class: "guia-apartados" }, apartados.map(otra =>
+        el("button", { class: "btn", texto: otra.etiqueta,
+          onclick: () => abrirApartado(ej, otra, entradaManual) })
+      )));
+    }
+    const titulo = panel.querySelector(".titulo");
+    titulo.tabIndex = -1;
+    titulo.focus({ preventScroll: true });
+    panel.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
+  function entradaGuia(ficha, modo = "enunciado", alRellenar = null) {
+    const porNumero = modo !== "enunciado";
+    const rellenar = modo === "rellenar";
+    const entrada = porNumero
+      ? el("input", { type: "text", inputmode: "numeric", id: "numero-guia", autocomplete: "off",
+          placeholder: rellenar ? null : "1–64", enterkeyhint: "go",
+          "aria-label": rellenar ? "Rellenar por número de ejercicio" : null,
+          "aria-describedby": rellenar ? null : "ayuda-numero-guia" })
+      : el("textarea", { rows: ficha ? 2 : 1, maxlength: 3000, id: "entrada-guia",
+          placeholder: ficha ? "Escribe la igualdad en x" : "Por ejemplo, x² − 4 = 0" });
+    const estado = el("p", { class: "campo-ayuda", role: "status" });
+    const boton = el("button", { class: "btn", texto: porNumero ? "Abrir método" : "Abrir ejercicio" });
+    let temporizador, version = 0;
+
+    async function buscar(confirmado, pegado = false) {
+      const revision = ++version;
+      const texto = entrada.value.trim();
+      const vigente = () => revision === version && entrada.isConnected;
+      estado.replaceChildren();
+      if (!texto) return;
+      try {
+        const banco = await obtenerBanco();
+        if (!vigente()) return;
+        if (porNumero && !/^\d{1,2}$/.test(texto)) {
+          estado.textContent = "Escribe un número del 1 al 64.";
+          return;
+        }
+        const opciones = ficha ? [] : identificar(banco, texto);
+        if (opciones.length === 1) {
+          const numero = texto.match(numeroGuia);
+          if (!confirmado && !pegado && numero && !numero[2] && numero[1].length === 1 &&
+              banco.some(e => e.numero >= 10 && String(e.numero).startsWith(numero[1]))) {
+            estado.textContent = "Añade la segunda cifra o pulsa Enter para abrir el ejercicio " + numero[1] + ".";
+            return;
+          }
+          if (rellenar) {
+            alRellenar(opciones[0]);
+            entrada.value = "";
+          } else {
+            seleccionarGuia(opciones[0], Boolean(numero));
+          }
+        } else if (opciones.length > 1) {
+          estado.textContent = "Varios ejercicios comparten esa consigna. Pega sus datos o elige el número.";
+          for (const ej of opciones) estado.appendChild(el("button", {
+            class: "btn", texto: "Ejercicio " + ej.numero, onclick: () => seleccionarGuia(ej),
+          }));
+        } else if (porNumero || confirmado || (/^[^=\n]+=[^=\n]+$/.test(texto) && /\bx\b|\dx/i.test(texto))) {
+          if (/^(?:ejercicio\s*|#)?\d+[.)]?$/i.test(texto)) {
+            estado.textContent = "El banco contiene los ejercicios del 1 al 64.";
+            return;
+          }
+          const accion = await llamarApi("/api/preparar-ecuacion", { texto, numero: ficha?.numero });
+          if (vigente()) abrirApartado(ficha || {}, accion);
+        } else {
+          estado.textContent = "Escribe el número, pega el enunciado completo o introduce una ecuación en x.";
+        }
+      } catch (error) {
+        if (vigente()) estado.textContent = error.message;
+      }
+    }
+    entrada.addEventListener("blur", ev => {
+      if (ev.relatedTarget?.matches("#entrada-guia, #numero-guia")) {
+        clearTimeout(temporizador);
+        ++version;
+      }
+    });
+    entrada.addEventListener("input", ev => {
+      ++version;
+      clearTimeout(temporizador);
+      estado.replaceChildren();
+      temporizador = setTimeout(() => buscar(false, ev.inputType === "insertFromPaste"), 900);
+    });
+    function confirmar() { clearTimeout(temporizador); buscar(true); }
+    boton.addEventListener("click", confirmar);
+    entrada.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
+        ev.preventDefault();
+        confirmar();
+      }
+    });
+    if (ficha?.numero === 46 || ficha?.numero === 49) {
+      entrada.value = ficha.lineas[0].replace(/^Ecuación:\s*/, "") + " = ";
+    }
+    if (rellenar) return el("div", { class: "guia-numero-discreto" }, [entrada, estado]);
+    if (porNumero) {
+      return el("div", { class: "guia-numero" }, [
+        el("label", { for: entrada.id, texto: "Número de ejercicio" }),
+        el("div", { class: "guia-numero-fila" }, [entrada, boton]),
+        el("p", { class: "campo-ayuda", id: "ayuda-numero-guia",
+          texto: "Abre el método recomendado para escribir tú los datos." }), estado,
+      ]);
+    }
+    return el("div", { class: ficha ? "guia-entrada" : "guia-entrada guia-entrada-inicio" }, [
+      el("label", { for: entrada.id, texto: ficha ? ficha.falta : "Escribir ejercicio" }),
+      entrada, boton, estado,
+    ]);
+  }
+
+  function seleccionarGuia(ej, entradaManual = false) {
+    const accion = ej.acciones[0] || (entradaManual && ej.aperturaManual);
+    if (accion) return abrirApartado(ej, accion, entradaManual);
+    mostrarVista(INICIO);
+    panel.replaceChildren(el("div", { class: "inicio" }, [
+      el("div", { class: "titulo", texto: "Ejercicio " + ej.numero }),
+      el("p", { texto: ej.lineas.join(" ") }), entradaGuia(ej),
+      el("button", { class: "btn", texto: "Volver al inicio", onclick: () => mostrarVista(INICIO) }),
+    ]));
+    panel.querySelector("textarea").focus();
+  }
+
+  async function listarGuia(contenido, volver) {
+    contenido.replaceChildren(el("button", { class: "btn", texto: "← Volver a práctica", onclick: volver }),
+      el("h2", { class: "titulo", texto: "Banco del Word" }));
+    const lista = el("div", { class: "ejercicios-lista" });
+    contenido.appendChild(lista);
+    try {
+      for (const ej of await obtenerBanco()) lista.appendChild(el("article", { class: "ejercicio" }, [
+        el("div", { class: "ejercicio-info" }, [
+          el("strong", { texto: "Ejercicio " + ej.numero }),
+          el("pre", { class: "ejercicio-datos", texto: ej.lineas.join("\n") }),
+        ]),
+        el("button", { class: "btn", texto: ej.falta ? "Completar ecuación" : "Abrir ejercicio",
+          onclick: () => seleccionarGuia(ej) }),
+      ]));
+    } catch (error) { lista.textContent = error.message; }
+  }
+
   function vistaInicio() {
     const crearTarjeta = (modulo) => el("button", {
       class: "inicio-tarjeta",
@@ -6037,9 +6286,11 @@
         texto: "Elige un método u operación para empezar.",
       }),
       el("div", { class: "inicio-cuadricula" }, METODOS.map(crearTarjeta)),
+      entradaGuia(),
       el("div", { class: "inicio-separador" }),
       el("h2", { class: "inicio-seccion", texto: "Práctica" }),
       el("div", { class: "inicio-cuadricula" }, SECCIONES_EXTRA.map(crearTarjeta)),
+      entradaGuia(null, "manual"),
     ]);
   }
 
