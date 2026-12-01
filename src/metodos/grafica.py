@@ -244,3 +244,25 @@ def curva_ventana(f, x_min, x_max, y_min, y_max):
         "marcas_y": marcas(y_min, y_max, 7),
         "curva": _polilineas(xs, ys, ya, yb),
     }
+
+
+def grafica_previa(f, a=None, b=None):
+    """
+    Gráfica de f(x) para mirarla ANTES de elegir los extremos o los valores
+    iniciales. Si [a, b] ya es válido se centra en él; si no, usa [-10, 10].
+    No itera: `iteraciones` va vacía.
+    """
+
+    from .continuidad import revisar_continuidad
+
+    dado = (isinstance(a, (int, float)) and isinstance(b, (int, float))
+            and not isinstance(a, bool) and not isinstance(b, bool)
+            and math.isfinite(a) and math.isfinite(b) and a < b)
+    if dado:
+        ancho = b - a
+        x0, x1 = a - 2 * ancho, b + 2 * ancho
+    else:
+        x0, x1 = -10.0, 10.0
+    grafica = datos_grafica(f, x0, x1, revisar_continuidad(f, x0, x1))
+    grafica["intervalo"] = [a, b] if dado else None
+    return grafica

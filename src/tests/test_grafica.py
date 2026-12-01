@@ -163,3 +163,20 @@ class CurvaVentanaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PruebasGraficaPrevia(unittest.TestCase):
+    def test_sin_extremos_usa_ventana_por_defecto(self):
+        from metodos.evaluador import compilar
+        from metodos.grafica import grafica_previa
+        g = grafica_previa(compilar("e^x - 3x^2"))
+        self.assertIsNone(g["intervalo"])
+        self.assertEqual(g["iteraciones"], [])
+        self.assertLess(g["x_min"], -10)
+
+    def test_con_extremos_se_centra_en_ellos(self):
+        from metodos.evaluador import compilar
+        from metodos.grafica import grafica_previa
+        g = grafica_previa(compilar("e^x - 3x^2"), 0.9, 1.0)
+        self.assertEqual(g["intervalo"], [0.9, 1.0])
+        self.assertLess(g["x_max"] - g["x_min"], 1)

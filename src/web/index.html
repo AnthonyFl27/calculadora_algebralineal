@@ -5679,6 +5679,7 @@
     const permiteSecante = tipo === "newton_raphson";   // Newton-Raphson: se elige derivada o secante
     const autoExtremos = !cfg.abierto;
     const panelResultado = el("div", { class: "resultado-panel" });
+    const panelPrevia = el("div", { class: "campo-ancho grafica-previa", hidden: true });
     const atributos = { type: "text", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false" };
     const entradaFuncion = el("input", { ...atributos, placeholder: "x^2 - 2", enterkeyhint: "go" });
     const entradaA = el("input", { ...atributos, placeholder: autoExtremos ? null : "1", enterkeyhint: "next" });
@@ -5710,6 +5711,7 @@
         if (intervalo) {
           entradaA.value = intervalo.a;
           entradaB.value = intervalo.b;
+          actualizarGraficaPrevia(0);
           avisarIntervalo(tipo === "biseccion"
             ? "Los extremos tienen signos opuestos y el primer punto medio permite seguir practicando. Puedes cambiar ambos valores."
             : "Intervalo sugerido: f(a) y f(b) tienen signos opuestos. La revisión numérica no detectó discontinuidades.");
@@ -5913,6 +5915,38 @@
       panelResultado.innerHTML = "";      // el resultado anterior era de otra variante
     }
 
+    /* Paso previo: la gráfica de f(x) aparece al escribir la función, ANTES de elegir
+       extremos o valores iniciales y de calcular. Se redibuja (centrada en [a, b]) al cambiarlos. */
+    let temporizadorPrevia = 0, consultaPrevia = 0;
+    function actualizarGraficaPrevia(espera = 500) {
+      clearTimeout(temporizadorPrevia);
+      const funcion = entradaFuncion.value.trim();
+      if (!funcion) { panelPrevia.hidden = true; panelPrevia.replaceChildren(); return; }
+      temporizadorPrevia = setTimeout(async () => {
+        const numero = ++consultaPrevia;
+        try {
+          const g = await llamarApi("/api/grafica-previa", {
+            funcion, a: entradaA.value.trim(), b: entradaB.value.trim(),
+          });
+          if (numero !== consultaPrevia) return;
+          const bloque = { tipo: tipo, grafica: g, entradas: { funcion, a: undefined, b: undefined }, resultado: {}, pasos: [] };
+          panelPrevia.replaceChildren(
+            el("div", { class: "bloque-titulo", texto: "Paso previo · Gráfica de f(x)" }),
+            el("p", { class: "campo-ayuda", texto: cfg.abierto
+              ? "Mira dónde la curva cruza el eje x y elige los valores iniciales cerca de ese cruce."
+              : "Mira dónde la curva cruza el eje x y elige los extremos a y b a cada lado de ese cruce (f cambia de signo)." }),
+            crearGraficaBiseccion(bloque));
+          panelPrevia.hidden = false;
+        } catch (error) {
+          if (numero !== consultaPrevia) return;
+          panelPrevia.replaceChildren(el("p", { class: "campo-ayuda", texto: error.message }));
+          panelPrevia.hidden = false;
+        }
+      }, espera);
+    }
+    entradaFuncion.addEventListener("input", () => actualizarGraficaPrevia());
+    for (const entrada of [entradaA, entradaB]) entrada.addEventListener("input", () => actualizarGraficaPrevia(700));
+
     const camposIntervalo = permiteSecante ? [selectorVariante, campoX0, campoDerivada, campoX1] : [
       campo("Extremo a", entradaA),
       campo("Extremo b", entradaB),
@@ -5920,6 +5954,7 @@
     ];
     const formulario = el("div", { class: "biseccion-formulario" }, [
       bloqueFuncion,
+      panelPrevia,
       ...camposIntervalo,
       campo("Tolerancia E", entradaE, "Error relativo en fracción: 0.0001 = 0.01 %"),
       campo("Máx. iteraciones", entradaIter, "De 1 a 200"),
@@ -5944,8 +5979,7 @@
       entradaE.value = d.tolerancia;
       entradaIter.value = d.max_iter;
       actualizarVistaPrevia();
-      // Ejercicio del banco con datos completos: se ejecuta solo y lo primero que se ve es la gráfica.
-      if (ejercicio.numeroGuia && !ejercicio.entradaManual) setTimeout(calcular, 0);
+      actualizarGraficaPrevia(0);
     }
 
     return el("div", {}, [

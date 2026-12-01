@@ -54,7 +54,8 @@ from metodos.escenas import (
     escena_vectores,
 )
 from metodos.evaluador import compilar as compilar_funcion
-from metodos.grafica import curva_ventana
+from metodos.evaluador import evaluar_numero
+from metodos.grafica import curva_ventana, grafica_previa
 from metodos.ejercicios import METODOS_EJERCICIOS, catalogo as catalogo_ejercicios
 from metodos.vectores_matrices import (
     combinacion_lineal,
@@ -749,6 +750,20 @@ def _resolver_intervalos(datos):
     }
 
 
+def _resolver_grafica_previa(datos):
+    """Gráfica de f(x) antes de iterar, para elegir extremos o valores iniciales."""
+
+    f = compilar_funcion(datos.get("funcion", ""))
+    if not f.usa_x:
+        raise ValueError("La función debe depender de x (por ejemplo x^2 - 2).")
+    def numero(valor):
+        try:
+            return evaluar_numero(valor)
+        except ValueError:
+            return None   # aún sin escribir o inválido: se grafica con la ventana por defecto
+    return grafica_previa(f, numero(datos.get("a")), numero(datos.get("b")))
+
+
 def _resolver_grafica(datos):
     """Curva de f(x) para la ventana que la web está mostrando (zoom/arrastre)."""
 
@@ -774,6 +789,7 @@ RUTAS = {
     "/api/newton-raphson": _resolver_newton_raphson,
     "/api/secante": _resolver_secante,
     "/api/grafica": _resolver_grafica,
+    "/api/grafica-previa": _resolver_grafica_previa,
     "/api/intervalos": _resolver_intervalos,
     "/api/preparar-ecuacion": lambda d: preparar_ecuacion(d.get("texto"), d.get("numero")),
 }
@@ -847,6 +863,7 @@ DESTINO = {
     "/api/newton-raphson": "metodos.newton_raphson.newton_raphson (+ derivada simbólica)",
     "/api/secante": "metodos.secante.secante",
     "/api/grafica": "metodos.grafica.curva_ventana",
+    "/api/grafica-previa": "metodos.grafica.grafica_previa",
     "/api/intervalos": "metodos.intervalos.buscar_intervalos",
     "/api/preparar-ecuacion": "metodos.banco.preparar_ecuacion",
     RUTA_EXPORTAR: "features.exportar.exportar",
