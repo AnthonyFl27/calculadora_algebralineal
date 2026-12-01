@@ -5944,6 +5944,8 @@
       entradaE.value = d.tolerancia;
       entradaIter.value = d.max_iter;
       actualizarVistaPrevia();
+      // Ejercicio del banco con datos completos: se ejecuta solo y lo primero que se ve es la gráfica.
+      if (ejercicio.numeroGuia && !ejercicio.entradaManual) setTimeout(calcular, 0);
     }
 
     return el("div", {}, [
