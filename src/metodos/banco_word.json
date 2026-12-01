@@ -1717,92 +1717,562 @@
   {
     "numero": 30,
     "lineas": [
-      "Localice una raíz real y determine un intervalo inicial que permita sustentar la búsqueda. Explique por qué el intervalo o los valores iniciales seleccionados son apropiados."
+      "Localice una raíz real y determine un intervalo inicial que permita sustentar la búsqueda. Explique por qué el intervalo o los valores iniciales seleccionados son apropiados.",
+      "Ecuación: x³ − 4x − 9 = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "x^3 - 4x - 9",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "2.7",
+          "b": "2.8"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "x^3 - 4x - 9",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "2.7",
+          "b": "2.8"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^3 - 4x - 9",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "2.7",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^3 - 4x - 9",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "2.7",
+          "x1": "2.8"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 31,
     "lineas": [
-      "Encuentre una raíz positiva."
+      "Encuentre una raíz positiva.",
+      "Ecuación: eˣ − 3x² = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "e^x - 3x^2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.9",
+          "b": "1.0"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "e^x - 3x^2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.9",
+          "b": "1.0"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "e^x - 3x^2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.9",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "e^x - 3x^2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.9",
+          "x1": "1.0"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 32,
     "lineas": [
-      "Determine una raíz real en el intervalo positivo.."
+      "Determine una raíz real en el intervalo positivo..",
+      "Ecuación: cos(x) − x·eˣ = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "cos(x) - x*e^x",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.5",
+          "b": "0.6"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "cos(x) - x*e^x",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.5",
+          "b": "0.6"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "cos(x) - x*e^x",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.5",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "cos(x) - x*e^x",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.5",
+          "x1": "0.6"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 33,
     "lineas": [
-      "Determine la raíz positiva. Tenga en cuenta el dominio de la función y justifique las aproximaciones iniciales."
+      "Determine la raíz positiva. Tenga en cuenta el dominio de la función y justifique las aproximaciones iniciales.",
+      "Ecuación: x·ln(x) − 1 = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "x*ln(x) - 1",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "1.7",
+          "b": "1.8"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "x*ln(x) - 1",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "1.7",
+          "b": "1.8"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x*ln(x) - 1",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "1.7",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x*ln(x) - 1",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "1.7",
+          "x1": "1.8"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 34,
     "lineas": [
-      "Encuentre una raíz positiva."
+      "Encuentre una raíz positiva.",
+      "Ecuación: x⁴ − 3x² − 3 = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "x^4 - 3x^2 - 3",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "1.9",
+          "b": "2.0"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "x^4 - 3x^2 - 3",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "1.9",
+          "b": "2.0"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^4 - 3x^2 - 3",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "1.9",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^4 - 3x^2 - 3",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "1.9",
+          "x1": "2.0"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 35,
     "lineas": [
-      "Determine una raíz real dentro del dominio de la función."
+      "Determine una raíz real dentro del dominio de la función.",
+      "Ecuación: ln(x+2) + x² − 2 = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "ln(x+2) + x^2 - 2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.9",
+          "b": "1.0"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "ln(x+2) + x^2 - 2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.9",
+          "b": "1.0"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "ln(x+2) + x^2 - 2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.9",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "ln(x+2) + x^2 - 2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.9",
+          "x1": "1.0"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 36,
     "lineas": [
-      "Encuentre una raíz positiva"
+      "Encuentre una raíz positiva",
+      "Ecuación: e^(−x) − x² + 0.5 = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "e^(-x) - x^2 + 0.5",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.9",
+          "b": "1.0"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "e^(-x) - x^2 + 0.5",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.9",
+          "b": "1.0"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "e^(-x) - x^2 + 0.5",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.9",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "e^(-x) - x^2 + 0.5",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.9",
+          "x1": "1.0"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 37,
     "lineas": [
-      "Determine la raíz real."
+      "Determine la raíz real.",
+      "Ecuación: x³ + x − 1 = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "x^3 + x - 1",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.6",
+          "b": "0.7"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "x^3 + x - 1",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.6",
+          "b": "0.7"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^3 + x - 1",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.6",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^3 + x - 1",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.6",
+          "x1": "0.7"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 38,
     "lineas": [
-      "Determine una raíz positiva. Si identifica más de una raíz, especifique cuál está aproximando."
+      "Determine una raíz positiva. Si identifica más de una raíz, especifique cuál está aproximando.",
+      "Ecuación: x·e^(−x) − 0.2 = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "x*e^(-x) - 0.2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.2",
+          "b": "0.3"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "x*e^(-x) - 0.2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "0.2",
+          "b": "0.3"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x*e^(-x) - 0.2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.2",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x*e^(-x) - 0.2",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "0.2",
+          "x1": "0.3"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 39,
     "lineas": [
-      "Encuentre una raíz positiva no trivial. Evite considerar x=0 como respuesta."
+      "Encuentre una raíz positiva no trivial. Evite considerar x=0 como respuesta.",
+      "Ecuación: x² − 5·sen(x) = 0 (dato tomado de la guía de métodos)"
     ],
-    "falta": "Falta la ecuación en el documento. Escribe la igualdad completa.",
-    "acciones": [],
-    "motivo": ""
+    "acciones": [
+      {
+        "etiqueta": "Bisección",
+        "metodo": "biseccion",
+        "datos": {
+          "funcion": "x^2 - 5*sin(x)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "2.0",
+          "b": "2.1"
+        }
+      },
+      {
+        "etiqueta": "Falsa posición",
+        "metodo": "falsa-posicion",
+        "datos": {
+          "funcion": "x^2 - 5*sin(x)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "a": "2.0",
+          "b": "2.1"
+        }
+      },
+      {
+        "etiqueta": "Newton-Raphson",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^2 - 5*sin(x)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "2.0",
+          "derivada": ""
+        },
+        "variante": "derivada"
+      },
+      {
+        "etiqueta": "Secante",
+        "metodo": "newton-raphson",
+        "datos": {
+          "funcion": "x^2 - 5*sin(x)",
+          "tolerancia": "0.000001",
+          "max_iter": "100",
+          "x0": "2.0",
+          "x1": "2.1"
+        },
+        "variante": "secante"
+      }
+    ],
+    "motivo": "Los extremos tienen signos opuestos y la revisión numérica del intervalo no detectó discontinuidades."
   },
   {
     "numero": 40,

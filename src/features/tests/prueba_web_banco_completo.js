@@ -113,10 +113,10 @@ async function comprobarApartado(page, accion, metodo) {
         throw new Error("Ejercicio " + ficha.numero + ": " + error.message, { cause: error });
       }
     }
-    assert.equal(faltantes, 12);
-    assert.equal(calculos, 71);
+    assert.equal(faltantes, 2);
+    assert.equal(calculos, 111);
     assert.deepEqual(errores, []);
-    console.log("64 ejercicios revisados: 71 apartados calculados y 12 fichas con datos faltantes.");
+    console.log("64 ejercicios revisados: 111 apartados calculados y 2 fichas con datos faltantes.");
   } finally {
     await browser.close();
   }

@@ -14,7 +14,7 @@ class BancoWordTests(unittest.TestCase):
         fichas = banco_word()
         self.assertEqual([f["numero"] for f in fichas], list(range(1, 65)))
         self.assertEqual([f["numero"] for f in fichas if not f["acciones"]],
-                         [*range(30, 40), 46, 49])
+                         [46, 49])
 
     def test_apartados_en_los_metodos(self):
         for ficha in banco_word():
