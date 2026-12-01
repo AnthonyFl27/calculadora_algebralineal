@@ -5368,15 +5368,14 @@
     const ultima = bloque.pasos.length - 1;
 
     contenedor.appendChild(el("div", { class: "bloque-titulo", texto: METODOS_RAICES.newton_raphson.titulo }));
-    contenedor.appendChild(el("div", { class: "planteamiento", texto:
-      `f(x) = ${e.funcion}\nf′(x) = ${e.derivada}  (${e.derivada_origen === "automatica" ? "calculada automáticamente" : "escrita por ti"})\n` +
-      `x₀ = ${e.x0}   E = ${e.tolerancia} (${e.tolerancia_porcentaje} %)\nf(x₀) = ${bloque.inicial.fx0}   f′(x₀) = ${bloque.inicial.dfx0}` }));
-    contenedor.lastChild.style.whiteSpace = "pre-wrap";
-
     contenedor.appendChild(el("div", { class: "bloque-titulo", texto: "Paso 1 · Gráfica de f(x)" }));
     const graficaMarco = crearGraficaBiseccion(bloque);
     contenedor.appendChild(crearSeccionDesplegable("Gráfica de f(x)", graficaMarco, false));
     contenedor.appendChild(graficaMarco);
+    contenedor.appendChild(el("div", { class: "planteamiento", texto:
+      `f(x) = ${e.funcion}\nf′(x) = ${e.derivada}  (${e.derivada_origen === "automatica" ? "calculada automáticamente" : "escrita por ti"})\n` +
+      `x₀ = ${e.x0}   E = ${e.tolerancia} (${e.tolerancia_porcentaje} %)\nf(x₀) = ${bloque.inicial.fx0}   f′(x₀) = ${bloque.inicial.dfx0}` }));
+    contenedor.lastChild.style.whiteSpace = "pre-wrap";
 
     // Paso 2: aviso de continuidad (no bloquea: Newton-Raphson no usa intervalo).
     const resto = cont.total - cont.sospechas.length;
@@ -5453,15 +5452,14 @@
     const ultima = bloque.pasos.length - 1;
 
     contenedor.appendChild(el("div", { class: "bloque-titulo", texto: METODOS_RAICES.secante.titulo }));
-    contenedor.appendChild(el("div", { class: "planteamiento", texto:
-      `f(x) = ${e.funcion}\nx₀ = ${e.x0}   x₁ = ${e.x1}   E = ${e.tolerancia} (${e.tolerancia_porcentaje} %)\n` +
-      `f(x₀) = ${bloque.inicial.fx0}   f(x₁) = ${bloque.inicial.fx1}` }));
-    contenedor.lastChild.style.whiteSpace = "pre-wrap";
-
     contenedor.appendChild(el("div", { class: "bloque-titulo", texto: "Paso 1 · Gráfica de f(x)" }));
     const graficaMarco = crearGraficaBiseccion(bloque);
     contenedor.appendChild(crearSeccionDesplegable("Gráfica de f(x)", graficaMarco, false));
     contenedor.appendChild(graficaMarco);
+    contenedor.appendChild(el("div", { class: "planteamiento", texto:
+      `f(x) = ${e.funcion}\nx₀ = ${e.x0}   x₁ = ${e.x1}   E = ${e.tolerancia} (${e.tolerancia_porcentaje} %)\n` +
+      `f(x₀) = ${bloque.inicial.fx0}   f(x₁) = ${bloque.inicial.fx1}` }));
+    contenedor.lastChild.style.whiteSpace = "pre-wrap";
 
     // Paso 2: aviso de continuidad (no bloquea: la secante no usa intervalo).
     const resto = cont.total - cont.sospechas.length;
@@ -5544,16 +5542,14 @@
     const bloqueada = bloque.bloqueada;
     const cfg = METODOS_RAICES[bloque.tipo];
     contenedor.appendChild(el("div", { class: "bloque-titulo", texto: cfg.titulo }));
-    contenedor.appendChild(el("div", { class: "planteamiento", texto:
-      `f(x) = ${e.funcion}\n[a, b] = [${e.a}, ${e.b}]   E = ${e.tolerancia} (${e.tolerancia_porcentaje} %)` +
-      (bloqueada ? "" : `\nf(a) = ${bloque.inicial.fa}   f(b) = ${bloque.inicial.fb}   →   f(a)·f(b) < 0 ✓`) }));
-    contenedor.lastChild.style.whiteSpace = "pre-wrap";
-
-    // Paso 1: la gráfica de f(x) en [a, b], antes de iterar.
     contenedor.appendChild(el("div", { class: "bloque-titulo", texto: "Paso 1 · Gráfica de f(x)" }));
     const graficaMarco = crearGraficaBiseccion(bloque);
     contenedor.appendChild(crearSeccionDesplegable("Gráfica de f(x)", graficaMarco, false));
     contenedor.appendChild(graficaMarco);
+    contenedor.appendChild(el("div", { class: "planteamiento", texto:
+      `f(x) = ${e.funcion}\n[a, b] = [${e.a}, ${e.b}]   E = ${e.tolerancia} (${e.tolerancia_porcentaje} %)` +
+      (bloqueada ? "" : `\nf(a) = ${bloque.inicial.fa}   f(b) = ${bloque.inicial.fb}   →   f(a)·f(b) < 0 ✓`) }));
+    contenedor.lastChild.style.whiteSpace = "pre-wrap";
 
     // Paso 2: con la gráfica y el muestreo se decide si f es continua.
     const cont = bloque.continuidad;
