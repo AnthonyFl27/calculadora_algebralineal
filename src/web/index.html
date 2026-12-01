@@ -1029,6 +1029,9 @@
   }
 
   .biseccion-formulario .campo-ancho { grid-column: 1 / -1; }
+  .recomendados { margin-top: 10px; }
+  .recomendados-fila { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  .recomendados-fila .btn { min-height: 44px; }
   .biseccion-formulario .campo-vertical > span:first-child { font-weight: bold; color: var(--texto-titulo); }
   .biseccion-formulario input { width: 100%; box-sizing: border-box; }
   .biseccion-formulario .btn { grid-column: 1 / -1; justify-self: center; }
@@ -5913,11 +5916,55 @@
         etiqueta.querySelector("input").checked = activa;
       }
       panelResultado.innerHTML = "";      // el resultado anterior era de otra variante
+      pintarRecomendados();
     }
 
     /* Paso previo: la gráfica de f(x) aparece al escribir la función, ANTES de elegir
        extremos o valores iniciales y de calcular. Se redibuja (centrada en [a, b]) al cambiarlos. */
     let temporizadorPrevia = 0, consultaPrevia = 0;
+    const cajaRecomendados = el("div", { class: "recomendados" });
+    let recomendadosDe = "", listaRecomendados = [];
+
+    /* Valores sugeridos por el servidor (buscador de intervalos) para elegir con un clic. */
+    function pintarRecomendados() {
+      cajaRecomendados.replaceChildren();
+      if (!listaRecomendados.length) return;
+      const abierto = cfg.abierto, doble = cfg.secante;
+      cajaRecomendados.appendChild(el("div", { class: "bloque-funcion-titulo", texto: abierto
+        ? (doble ? "Valores iniciales recomendados (x₀ y x₁)" : "Valor inicial recomendado (x₀)")
+        : "Extremos recomendados [a, b]" }));
+      const fila = el("div", { class: "recomendados-fila" });
+      listaRecomendados.forEach((i, k) => fila.appendChild(el("button", {
+        type: "button", class: "btn",
+        title: `f(a) = ${i.fa}, f(b) = ${i.fb}: cambia de signo`,
+        texto: (k === 0 ? "★ " : "") + (!abierto ? `[${i.a}, ${i.b}]` : doble ? `x₀ = ${i.a}, x₁ = ${i.b}` : `x₀ = ${i.a}`),
+        onclick: () => {
+          entradaA.value = i.a;
+          if (!abierto || doble) entradaB.value = i.b;
+          extremosManuales = true;
+          if (avisoIntervalo) avisarIntervalo("");
+          actualizarGraficaPrevia(0);
+        },
+      })));
+      cajaRecomendados.appendChild(fila);
+      cajaRecomendados.appendChild(el("p", { class: "campo-ayuda", texto:
+        "★ es la primera sugerencia. En cada una f cambia de signo, así que hay una raíz dentro. Compárala con la gráfica." }));
+    }
+
+    async function cargarRecomendados(funcion) {
+      if (funcion === recomendadosDe) return;
+      recomendadosDe = funcion;
+      try {
+        const r = await llamarApi("/api/intervalos", { funcion, practica: tipo === "biseccion" });
+        if (funcion !== entradaFuncion.value.trim()) return;
+        const lista = [];
+        if (r.practica) lista.push({ a: r.practica.a, b: r.practica.b, fa: "—", fb: "—" });
+        for (const i of r.intervalos) if (!lista.some(o => o.a === i.a && o.b === i.b)) lista.push(i);
+        listaRecomendados = lista.slice(0, 5);
+      } catch (error) { listaRecomendados = []; }
+      pintarRecomendados();
+    }
+
     function actualizarGraficaPrevia(espera = 500) {
       clearTimeout(temporizadorPrevia);
       const funcion = entradaFuncion.value.trim();
@@ -5935,8 +5982,9 @@
             el("p", { class: "campo-ayuda", texto: cfg.abierto
               ? "Mira dónde la curva cruza el eje x y elige los valores iniciales cerca de ese cruce."
               : "Mira dónde la curva cruza el eje x y elige los extremos a y b a cada lado de ese cruce (f cambia de signo)." }),
-            crearGraficaBiseccion(bloque));
+            crearGraficaBiseccion(bloque), cajaRecomendados);
           panelPrevia.hidden = false;
+          cargarRecomendados(funcion);
         } catch (error) {
           if (numero !== consultaPrevia) return;
           panelPrevia.replaceChildren(el("p", { class: "campo-ayuda", texto: error.message }));
