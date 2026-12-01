@@ -385,6 +385,31 @@ def ecuacion_matricial(matriz_a, matriz_b, modo="fraccion"):
     }
 
 
+def _determinante_exacto(matriz):
+    """Determinante exacto (Fraction) por eliminación con intercambio de filas.
+
+    Solo sirve para decidir si la inversa existe (det ≠ 0); el método
+    completo con pasos está en determinante.py.
+    """
+
+    a = [list(fila) for fila in matriz]
+    n = len(a)
+    det = Fraction(1)
+    for c in range(n):
+        p = next((i for i in range(c, n) if a[i][c] != 0), None)
+        if p is None:
+            return Fraction(0)
+        if p != c:
+            a[c], a[p] = a[p], a[c]
+            det = -det
+        det *= a[c][c]
+        for i in range(c + 1, n):
+            f = a[i][c] / a[c][c]
+            for j in range(c, n):
+                a[i][j] -= f * a[c][j]
+    return det
+
+
 def matriz_inversa(matriz, metodo="gauss_jordan", modo="fraccion"):
     """
     Calcula la inversa de una matriz cuadrada reduciendo [A | I] a [I | A⁻¹].
@@ -415,6 +440,16 @@ def matriz_inversa(matriz, metodo="gauss_jordan", modo="fraccion"):
     )
     pasos = pasos_a_diccionarios(pasos_motor, modo)
     existe = len(pivotes) == n
+    determinante = _determinante_exacto(matriz)
+    detalle_det = formatear(determinante, modo)
+    if existe:
+        conclusion = (
+            f"det(A) = {detalle_det} ≠ 0, por lo tanto la inversa SÍ existe."
+        )
+    else:
+        conclusion = (
+            f"det(A) = 0, por lo tanto la inversa NO existe."
+        )
 
     inversa = None
     comprobacion = None
@@ -457,6 +492,8 @@ def matriz_inversa(matriz, metodo="gauss_jordan", modo="fraccion"):
         "matriz_final": matriz_final,
         "pivotes": pivotes,
         "existe": existe,
+        "determinante": determinante,
+        "conclusion": conclusion,
         "filas_cero": filas_cero,
         "motivo": motivo,
         "resultado": inversa,
@@ -629,6 +666,7 @@ def procedimiento_texto(datos, modo="fraccion"):
                            matriz_ampliada_texto(paso["matriz"], n, modo)))
         lineas.extend(("", "Matriz reducida:",
                        matriz_ampliada_texto(datos["matriz_final"], n, modo), ""))
+        lineas.append(datos["conclusion"])
         if datos["existe"]:
             lineas.extend(("La matriz es invertible. A⁻¹ =",
                            matriz_general_texto(datos["resultado"], modo), "",

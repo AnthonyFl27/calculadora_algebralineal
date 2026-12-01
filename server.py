@@ -307,6 +307,8 @@ def _armar_bloque_operacion(resultado, modo):
         )
         bloque["pivotes"] = resultado["pivotes"]
         bloque["existe"] = resultado["existe"]
+        bloque["determinante"] = _formatear_estructura(resultado["determinante"], modo)
+        bloque["conclusion"] = resultado["conclusion"]
         bloque["filas_cero"] = resultado["filas_cero"]
         bloque["motivo"] = resultado["motivo"]
         bloque["comprobacion"] = _formatear_estructura(

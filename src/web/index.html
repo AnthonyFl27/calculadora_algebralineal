@@ -3353,7 +3353,7 @@
     if (!bloque.existe) {
       contenedor.appendChild(crearTarjetaVeredicto({
         tipoClase: "tipo-incompatible", icono: "✕", titulo: "La inversa no existe",
-        detalle: "La matriz A es singular (no invertible).",
+        detalle: bloque.conclusion,
         cuerpoTexto: bloque.motivo,
       }));
       return;
@@ -3361,7 +3361,7 @@
 
     contenedor.appendChild(crearTarjetaVeredicto({
       tipoClase: "tipo-unica", icono: "✓", titulo: "La matriz es invertible",
-      detalle: "A⁻¹ es el bloque derecho de la matriz reducida:",
+      detalle: bloque.conclusion + " A⁻¹ es el bloque derecho de la matriz reducida:",
       cuerpoNodo: crearTablaMatriz(bloque.resultado, {}),
     }));
 

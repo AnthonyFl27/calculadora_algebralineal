@@ -419,8 +419,8 @@ def _resultado_vm(datos, modo):
         return "Solución X:\n" + matriz_general_texto(resultado, modo)
     if operacion == "matriz_inversa":
         if not datos["existe"]:
-            return "La inversa NO existe. " + datos["motivo"]
-        return "A⁻¹ =\n" + matriz_general_texto(resultado, modo)
+            return datos["conclusion"] + " " + datos["motivo"]
+        return datos["conclusion"] + "\nA⁻¹ =\n" + matriz_general_texto(resultado, modo)
     return "Resultado:\n" + matriz_general_texto(resultado, modo)
 
 
