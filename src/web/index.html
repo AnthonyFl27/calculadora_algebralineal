@@ -6322,7 +6322,7 @@
         el("label", { for: entrada.id, texto: "Número de ejercicio" }),
         el("div", { class: "guia-numero-fila" }, [entrada, boton]),
         el("p", { class: "campo-ayuda", id: "ayuda-numero-guia",
-          texto: "Abre el método recomendado para escribir tú los datos." }), estado,
+          texto: "Abre el método recomendado con los datos del ejercicio ya cargados." }), estado,
       ]);
     }
     return el("div", { class: ficha ? "guia-entrada" : "guia-entrada guia-entrada-inicio" }, [
@@ -6331,9 +6331,11 @@
     ]);
   }
 
-  function seleccionarGuia(ej, entradaManual = false) {
-    const accion = ej.acciones[0] || (entradaManual && ej.aperturaManual);
-    if (accion) return abrirApartado(ej, accion, entradaManual);
+  function seleccionarGuia(ej, porNumero = false) {
+    // Con datos completos el método se abre con el ejercicio ya cargado (autollenado).
+    // Solo cuando la guía no trae los datos (46 y 49) se abre vacío para escribirlos.
+    const accion = ej.acciones[0] || (porNumero && ej.aperturaManual);
+    if (accion) return abrirApartado(ej, accion, !ej.acciones[0]);
     mostrarVista(INICIO);
     panel.replaceChildren(el("div", { class: "inicio" }, [
       el("div", { class: "titulo", texto: "Ejercicio " + ej.numero }),
